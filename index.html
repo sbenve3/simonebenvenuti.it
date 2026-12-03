@@ -114,6 +114,7 @@ html{scroll-padding-top:72px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 @media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .facts{display:grid;margin:0;align-content:start}
+.qs{margin:0;padding-left:1.3em}.qs li{margin:0 0 8px;padding-left:4px}
 .facts div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .facts dt{color:var(--soft)}.facts dd{margin:0}
 .panel h3{font-size:22px;margin-bottom:10px}
@@ -322,7 +323,14 @@ const CORSI = [
       { gruppo: { it: "Letture", en: "Readings" }, voci: [] },
       { gruppo: { it: "Siti di documentazione giuridica", en: "Legal documentation websites" }, voci: SITI_DOC }
     ],
-    esame: "",
+    esame: { it: "La valutazione finale si basa su un elaborato scritto a mano per gli studenti che frequentano almeno l’80% delle lezioni in aula. Gli studenti non frequentanti sostengono un esame orale.", en: "Final assessment is based on a handwritten essay for students who attend at least 80% of in-class lectures. Students who do not attend classes will take an oral exam." },
+    domande: [
+      { it: "Quali sono le principali tappe dello sviluppo storico del costituzionalismo verso la democrazia costituzionale?", en: "What are the main stages in the historical development of constitutionalism towards constitutional democracy?" },
+      { it: "Si confrontino le principali forme di giustizia costituzionale nelle democrazie occidentali.", en: "Compare the main forms of constitutional justice in Western democracies." },
+      { it: "Quali sono le differenze tra forma di governo parlamentare, presidenziale e semipresidenziale?", en: "What are the differences between parliamentary, presidential and semi-presidential systems of government?" },
+      { it: "In che cosa differiscono gli approcci europeo e statunitense alla libertà di espressione, e come si riflettono tali differenze nell’ambiente digitale?", en: "How do the European and US approaches to freedom of expression differ, and how are these differences reflected in the digital environment?" },
+      { it: "Quali sfide pongono le decisioni algoritmiche al principio di uguaglianza e non discriminazione?", en: "What challenges do algorithmic decisions pose to the principle of equality and non-discrimination?" }
+    ],
     appelli: [],
     testi: []
   },
@@ -696,7 +704,7 @@ const T = {
     lessons: "lezioni", hours: "ore", range: (a,b) => `dal ${a} al ${b}`, gap: (a,b) => `Nessuna lezione dal ${a} al ${b}`,
     next: "Prossima", lesson: "Lezione", at: "ore ",
     search: "Cerca tra i materiali…", noRes: "Nessun risultato in questa sezione.", matSoon: "Materiale in arrivo.",
-    exam: "Modalità d'esame", examSoon: "Informazioni in arrivo.", books: "Testi consigliati", booksSoon: "Bibliografia in arrivo.",
+    exam: "Modalità d'esame", sampleQ: "Esempi di domande", examSoon: "Informazioni in arrivo.", books: "Testi consigliati", booksSoon: "Bibliografia in arrivo.",
     sessions: "Prossimi appelli", sessSoon: "Date degli appelli in arrivo.", th: ["Data","Ora","Aula","Note"], updated: "Ultimo aggiornamento",
     toResearch: "Attività di ricerca →", calLink: "Calendario", backCourses: "← I miei corsi", calTitle: "Calendario delle lezioni", calSub: "Marzo – maggio 2027, tutti i corsi", legend: "Legenda", toTeach: "← Didattica", backTeach: "← Didattica", rTitle: "Attività di ricerca",
     rThemes: "Temi di ricerca", rLinks: "Profili e archivi", rPubs: "Pubblicazioni", rProjects: "Progetti di ricerca", rTalks: "Convegni e seminari", rTalksP: "Partecipazione", rTalksO: "Organizzazione", upcoming: "In programma",
@@ -712,7 +720,7 @@ const T = {
     lessons: "lectures", hours: "hours", range: (a,b) => `from ${a} to ${b}`, gap: (a,b) => `No lectures from ${a} to ${b}`,
     next: "Next", lesson: "Lecture", at: "",
     search: "Search materials…", noRes: "No results in this section.", matSoon: "Materials coming soon.",
-    exam: "Assessment", examSoon: "Details coming soon.", books: "Reading list", booksSoon: "Reading list coming soon.",
+    exam: "Assessment", sampleQ: "Sample questions", examSoon: "Details coming soon.", books: "Reading list", booksSoon: "Reading list coming soon.",
     sessions: "Upcoming exam sessions", sessSoon: "Exam dates coming soon.", th: ["Date","Time","Room","Notes"], updated: "Last updated",
     toResearch: "Research →", calLink: "Calendar", backCourses: "← My courses", calTitle: "Lecture calendar", calSub: "March – May 2027, all courses", legend: "Legend", toTeach: "← Teaching", backTeach: "← Teaching", rTitle: "Research",
     rThemes: "Research interests", rLinks: "Profiles and repositories", rPubs: "Publications", rProjects: "Research projects", rTalks: "Conferences and seminars", rTalksP: "Participation", rTalksO: "Organisation", upcoming: "Upcoming",
@@ -818,7 +826,7 @@ function body(c){
     }).join("");
     return `<div class="find"><input id="q" type="search" placeholder="${esc(s.search)}" aria-label="${esc(s.search)}" value="${esc(q)}"></div><div class="mat">${groups}</div>`;
   }
-  return `<div class="grid2"><div><h3>${esc(s.exam)}</h3><p>${tbd(c.esame, s.examSoon)}</p>
+  return `<div class="grid2"><div><h3>${esc(s.exam)}</h3><p>${tbd(c.esame, s.examSoon)}</p>${(c.domande || []).length ? `<h3 style="margin-top:22px">${esc(s.sampleQ)}</h3><ol class="qs">${c.domande.map(d => `<li>${esc(L(d))}</li>`).join("")}</ol>` : ""}
       <h3 style="margin-top:22px">${esc(s.books)}</h3>${c.testi.length ? `<ul>${c.testi.map(x => `<li>${esc(L(x))}</li>`).join("")}</ul>` : `<p class="empty">${esc(s.booksSoon)}</p>`}</div>
       <div><h3>${esc(s.sessions)}</h3>${c.appelli.length ? `<table class="stack"><thead><tr>${s.th.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>
       ${c.appelli.map(a => `<tr><td class="nw">${esc(fmt(a.data,{day:"numeric",month:"long",year:"numeric"}))}</td><td class="nw">${esc(a.ora)}</td><td>${esc(L(a.aula))}</td><td>${esc(L(a.note))}</td></tr>`).join("")}
