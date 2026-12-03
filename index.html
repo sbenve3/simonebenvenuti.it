@@ -132,6 +132,7 @@ html{scroll-padding-top:72px}
 .cal .ora{font-weight:600;white-space:nowrap;margin-inline-end:10px}
 .cal .n{color:var(--soft)}
 .cal .tema{display:block;margin-top:2px}
+.cal .lett{display:block;margin-top:4px;font-size:14px;color:var(--soft)}.cal .lett a{color:var(--blue-ink)}
 .find{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 .find input{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .mat{display:grid;gap:22px}
@@ -320,7 +321,7 @@ const CORSI = [
     ],
     materiali: [
       { gruppo: { it: "Letture", en: "Readings" }, voci: [
-        { titolo: "U. Mattei, Three Patterns of Law: Taxonomy and Change in the World’s Legal Systems, in American Journal of Comparative Law, 45 (1997), 1, pp. 5-44", tipo: { it: "Lezione 1", en: "Lesson 1" }, url: "https://academic.oup.com/ajcl/article-abstract/45/1/5/2571915" }
+        { titolo: "U. Mattei, Three Patterns of Law: Taxonomy and Change in the World’s Legal Systems, in American Journal of Comparative Law, 45 (1997), 1, pp. 5-44", tipo: { it: "Lezione 1", en: "Lecture 1" }, lezione: 1, url: "https://academic.oup.com/ajcl/article-abstract/45/1/5/2571915" }
       ] },
       { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
       { gruppo: { it: "Siti di documentazione giuridica", en: "Legal documentation websites" }, voci: SITI_DOC }
@@ -704,7 +705,7 @@ const T = {
     semester: "Semestre", credits: "Crediti", schedule: "Orario", room: "Aula", platform: "Piattaforma",
     tbd: "Da definire", descSoon: "Descrizione in arrivo.", goalsSoon: "Obiettivi in arrivo.", calSoon: "Calendario in arrivo.",
     lessons: "lezioni", hours: "ore", range: (a,b) => `dal ${a} al ${b}`, gap: (a,b) => `Nessuna lezione dal ${a} al ${b}`,
-    next: "Prossima", lesson: "Lezione", at: "ore ",
+    next: "Prossima", lesson: "Lezione", reading: "Lettura", at: "ore ",
     search: "Cerca tra i materiali…", noRes: "Nessun risultato in questa sezione.", matSoon: "Materiale in arrivo.",
     exam: "Modalità d'esame", sampleQ: "Esempi di domande", examSoon: "Informazioni in arrivo.", books: "Testi consigliati", booksSoon: "Bibliografia in arrivo.",
     sessions: "Prossimi appelli", sessSoon: "Date degli appelli in arrivo.", th: ["Data","Ora","Aula","Note"], updated: "Ultimo aggiornamento",
@@ -720,7 +721,7 @@ const T = {
     semester: "Semester", credits: "Credits", schedule: "Schedule", room: "Room", platform: "Platform",
     tbd: "To be confirmed", descSoon: "Description coming soon.", goalsSoon: "Learning outcomes coming soon.", calSoon: "Timetable coming soon.",
     lessons: "lectures", hours: "hours", range: (a,b) => `from ${a} to ${b}`, gap: (a,b) => `No lectures from ${a} to ${b}`,
-    next: "Next", lesson: "Lecture", at: "",
+    next: "Next", lesson: "Lecture", reading: "Reading", at: "",
     search: "Search materials…", noRes: "No results in this section.", matSoon: "Materials coming soon.",
     exam: "Assessment", sampleQ: "Sample questions", examSoon: "Details coming soon.", books: "Reading list", booksSoon: "Reading list coming soon.",
     sessions: "Upcoming exam sessions", sessSoon: "Exam dates coming soon.", th: ["Date","Time","Room","Notes"], updated: "Last updated",
@@ -796,7 +797,7 @@ function calendario(c){
     if (m !== mese) { mese = m; html += `<li class="mh">${esc(m)}</li>`; }
     const cls = i === nextI ? "next" : d < today ? "past" : "";
     html += `<li class="${cls}"><span class="d">${esc(fmt(l.data))}<small>${esc(d.toLocaleDateString(loc(),{weekday:"long"}))}</small></span>
-      <span><span class="ora">${esc(t().at + l.ora)}</span>${i === nextI ? `<span class="tag">${esc(t().next)}</span>` : ""}<span class="n">${esc(t().lesson)} ${i+1}</span>${L(l.tema) ? `<span class="tema">${esc(L(l.tema))}</span>` : ""}</span></li>`;
+      <span><span class="ora">${esc(t().at + l.ora)}</span>${i === nextI ? `<span class="tag">${esc(t().next)}</span>` : ""}<span class="n">${esc(t().lesson)} ${i+1}</span>${L(l.tema) ? `<span class="tema">${esc(L(l.tema))}</span>` : ""}${c.materiali.flatMap(g => g.voci).filter(v => v.lezione === i + 1).map(v => `<span class="lett">${esc(t().reading)}: <a href="${esc(v.url)}">${esc(L(v.titolo))}</a></span>`).join("")}</span></li>`;
   });
   const last = parse(X.at(-1).data);
   return `<p class="sum"><b>${X.length}</b> ${esc(t().lessons)} · <b>${ore}</b> ${esc(t().hours)} · ${esc(t().range(dlong(parse(X[0].data)), dlong(last)))} ${last.getFullYear()}${L(c.aula) ? " · " + esc(L(c.aula)) : ""}</p><ul class="sched cal">${html}</ul>`;
