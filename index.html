@@ -813,7 +813,6 @@ function body(c){
         <div><dt>${esc(s.credits)}</dt><dd>${c.cfu ? esc(c.cfu) + " " + (lang === "en" ? "ECTS" : "CFU") + (c.ssd ? " · " + esc(c.ssd) : "") : tbd("")}</dd></div>
         <div><dt>${esc(s.schedule)}</dt><dd>${tbd(c.orario)}</dd></div>
         <div><dt>${esc(s.room)}</dt><dd>${tbd(c.aula)}</dd></div>
-        <div><dt>${esc(s.platform)}</dt><dd>${c.piattaforma.url ? `<a href="${esc(c.piattaforma.url)}">${esc(L(c.piattaforma.testo) || c.piattaforma.url)}</a>` : tbd("")}</dd></div>
       </dl></div>`;
   if (tab === "calendario") return calendario(c);
   if (tab === "materiali") {
