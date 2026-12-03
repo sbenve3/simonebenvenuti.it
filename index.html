@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prof. Simone Benvenuti – Corsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: calmo, ordinato, accademico; chiaro per gli studenti al primo sguardo.
+   IDEA: la "guida dello studente" stampata, con le linguette colorate per ogni corso.
+   PICTURE: le schede dei corsi come linguette di un raccoglitore, e il pannello del corso aperto.
+   COLOUR and TYPE: bianco, inchiostro, blu cobalto pieno, giallo evidenziatore per le novità; Source Serif 4 + Inter.
+   LAYOUT: fascia cobalto con docente, contatti e lingua; linguette dei corsi; pannello a schede; piè di pagina. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1320);--ink:light-dark(#14171f,#e9ecf5);--soft:light-dark(#5a6070,#a3aabd);--line:light-dark(#e3e6ee,#262c3f);--card:light-dark(#f5f7fb,#161b2b);--blue:light-dark(#1f3fbf,#2a4bd0);--blue-ink:light-dark(#1f3fbf,#9db0ff);--hi:light-dark(#ffe45c,#e8c93a);--hi-ink:#1b1a10}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--blue-ink)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.top h1{font-size:clamp(34px,5vw,52px)}
+.top .dept{margin:10px 0 0;font-size:17px;opacity:.92}
+.top .mail{margin:14px 0 0;font-size:16px}
+.top .mail a{color:#fff;text-underline-offset:3px}
+.lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px;gap:2px}
+.lang button{background:none;border:0;border-radius:999px;min-width:48px;min-height:40px;padding:0 14px;font-weight:600;color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:#1f3fbf}
+.side{display:grid;justify-items:end;gap:12px}
+.rbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--hi);color:var(--hi-ink);font-weight:600;text-decoration:none;white-space:nowrap}
+.rbtn:hover{filter:brightness(1.05)}
+@media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.side{justify-items:start;grid-auto-flow:column;justify-content:start}}
+</style>
+<header class="top band">
+  <div class="wrap">
+    <div>
+      <h1>Prof. Simone Benvenuti</h1>
+      <p class="dept" data-t="dept">Dipartimento di Giurisprudenza, Università degli Studi Roma Tre</p>
+      <p class="mail"><span data-t="email">Email</span>: <a href="mailto:simone.benvenuti@uniroma3.it">simone.benvenuti@uniroma3.it</a></p>
+    </div>
+    <div class="side">
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang="it" aria-pressed="true" lang="it">IT</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="rbtn" id="viewBtn" href="#ricerca">Attività di ricerca</a>
+    </div>
+  </div>
+</header>
+
+<main id="teach">
+
+<style>
+.news{background:var(--card);border-bottom:1px solid var(--line)}
+.news .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.news h2{font-size:22px;padding-top:2px}
+.news ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.news li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px}
+.news time{white-space:nowrap;color:var(--soft);font-size:14px;padding-top:2px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--hi);color:var(--hi-ink);margin-inline-end:6px}
+.news a.c{font-weight:500}
+@media(max-width:600px){.news .wrap{grid-template-columns:minmax(0,1fr)}.news li{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<section class="news band" style="padding-block:22px">
+  <div class="wrap">
+    <h2 data-t="news">Ultimi avvisi</h2>
+    <ul id="allNews"></ul>
+  </div>
+</section>
+
+<style>
+.courses h2.sec{font-size:clamp(28px,3.5vw,38px)}
+.sechead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:20px}
+.calbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--blue-ink);color:var(--blue-ink);font-weight:600;text-decoration:none}
+.calbtn::before{content:"";width:14px;height:14px;margin-inline-end:8px;border:2px solid currentColor;border-top-width:4px;border-radius:3px}
+.calbtn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.cc{position:relative;text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px 30px;min-height:150px;display:grid;align-content:start;gap:6px;transition:transform .15s,border-color .15s}
+.cc::before{content:"";position:absolute;inset:0 auto 0 0;width:10px;border-radius:16px 0 0 16px;background:var(--c)}
+.cc:hover{transform:translateY(-2px)}
+.cc[aria-selected=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.cc .lv{font-size:13px;font-weight:600;color:var(--soft)}
+.cc h3{font-size:22px}
+.cc .meta{font-size:14px;color:var(--soft)}
+</style>
+<section class="courses band">
+  <div class="wrap">
+    <div class="sechead"><h2 class="sec" data-t="courses">I miei corsi</h2><a class="calbtn" href="#calendario" data-t="calLink">Calendario</a></div>
+    <div class="tabs-c" id="courseTabs" role="tablist"></div>
+  </div>
+</section>
+
+<style>
+.panel{border-top:6px solid var(--c,var(--blue));background:var(--card)}
+.ph{margin-bottom:22px}
+.ph h2{font-size:clamp(30px,4vw,44px)}
+.ph p{margin:6px 0 0;color:var(--soft)}
+.sub{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.sub button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;min-height:44px;font-weight:500;color:var(--soft)}
+.sub button[aria-selected=true]{color:var(--ink);border-color:var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;margin:0}
+.facts div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--soft)}.facts dd{margin:0}
+.panel h3{font-size:22px;margin-bottom:10px}
+.panel p{max-width:68ch}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sched .d{font-family:"Source Serif 4",Georgia,serif;font-size:20px;white-space:nowrap}
+.sched .d small{display:block;font-family:Inter,sans-serif;font-size:13px;color:var(--soft)}
+.sched li.past{opacity:.55}
+.sched li.next{padding-inline:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--hi) 35%,transparent),transparent 70%)}
+.tbd,.empty{color:var(--soft);font-style:italic}
+.sum{margin:0 0 14px;color:var(--soft)}.sum b{color:var(--ink);font-weight:600}
+.cal li.mh{display:block;padding:22px 0 6px;font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600;text-transform:capitalize;border-bottom:2px solid var(--c)}
+.cal li.gap{color:var(--soft);font-style:italic}
+.cal .ora{font-weight:600;white-space:nowrap;margin-inline-end:10px}
+.cal .n{color:var(--soft)}
+.cal .tema{display:block;margin-top:2px}
+.find{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.find input{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mat{display:grid;gap:22px}
+.mat h4{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--soft)}
+.mat ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mat li a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-height:44px;text-decoration:none;color:var(--ink)}
+.mat li a:hover{border-color:var(--c)}
+.mat .ty{flex:none;font-size:13px;color:var(--soft)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td.nw{white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.sched li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="panel band" id="panel" aria-live="polite"></section>
+</main>
+
+<style>
+#research[hidden],#teach[hidden],.rp[hidden]{display:none}
+.rsec{padding-top:clamp(20px,3vw,40px)}
+.sub .cnt{font-weight:400;color:var(--soft);margin-inline-start:6px}
+.rhead{border-bottom:1px solid var(--line)}
+.rhead .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rhead h2{font-size:clamp(32px,4.5vw,46px);margin-bottom:14px}
+.rhead p{max-width:68ch;margin:0 0 14px}
+.back{display:inline-block;margin-bottom:18px;font-weight:500}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box h3{font-size:20px;margin-bottom:10px}
+.box ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.box+.box{margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+@media(max-width:760px){.rhead .wrap{grid-template-columns:minmax(0,1fr)}}
+.pubs h2,.more h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:16px}
+.pf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.pf input{flex:1 1 260px;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pf .ty{display:flex;flex-wrap:wrap;gap:6px}
+.pf .ty button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.pf .ty button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pcount{color:var(--soft);font-size:14px;margin:6px 0 4px}
+.plist,.plist ul{list-style:none;margin:0;padding:0}
+.plist .grp{padding-top:22px}
+.plist h3{font-size:22px;padding-bottom:6px;border-bottom:2px solid var(--blue);display:flex;gap:10px;align-items:baseline}
+.plist h3 span{font-family:Inter,sans-serif;font-size:14px;font-weight:500;color:var(--soft)}
+.plist h4.ctry{font-size:16px;font-weight:600;margin:18px 0 0;padding-bottom:4px;border-bottom:1px solid var(--ink);display:flex;gap:8px;align-items:baseline}
+.plist h4.ctry span{font-weight:400;font-size:14px;color:var(--soft)}
+.gn{color:var(--soft);font-size:15px;margin:8px 0 2px}
+.plist .pub{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pub .py{color:var(--soft);font-variant-numeric:tabular-nums;padding-top:1px;display:grid;justify-items:start;align-content:start;gap:4px}
+.pub .lg{font-size:12px;font-weight:600;letter-spacing:.02em;border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:1.5}
+.pub .pt{font-style:italic}
+.pnote{color:var(--soft);margin:-6px 0 14px}
+.more ul{list-style:none;margin:0;padding:0}
+.more h3{font-size:20px;padding-bottom:6px;border-bottom:2px solid var(--blue);margin-bottom:0}
+.more .when{display:block;font-size:14px;color:var(--soft);margin-bottom:2px}
+.talks ul{columns:2 380px;column-gap:48px;border-top:2px solid var(--blue)}
+.talks li{break-inside:avoid}
+.more li{padding:10px 0;border-bottom:1px solid var(--line)}
+.more li small{display:block;color:var(--soft);font-size:14px}
+</style>
+<style>
+#calview[hidden]{display:none}
+.calv h2{font-size:clamp(30px,4vw,44px);margin-bottom:6px}
+.calv .back{display:inline-block;margin-bottom:18px;font-weight:500}
+.cm{margin-top:34px}
+.cm h3{font-family:"Source Serif 4",Georgia,serif;font-size:24px;margin:0 0 10px}
+.cgw{overflow-x:auto}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(100px,1fr));min-width:720px;border:1px solid #c8ccd4;background:#fff;color:#111827}
+.cg .h{background:#1f2937;color:#fff;font-size:13px;text-align:center;padding:6px 4px;border-right:1px solid #374151}
+.cg .h.we{background:#4b5563}
+.cg .c{min-height:96px;padding:6px 6px 8px;border-top:1px solid #c8ccd4;border-right:1px solid #c8ccd4;background:#fff}
+.cg .c.we{background:#f7f8fa}.cg .c.out{background:#eef0f2}
+.cg .c:nth-child(7n){border-right:0}
+.cg .n{font-weight:700;font-size:16px;color:#111827;margin-bottom:4px}
+.cg .c.we .n{color:#6b7280}
+.chip{display:block;font-size:12px;line-height:1.5;padding:0 6px;margin-top:3px;border-radius:3px;color:#1f2933;white-space:nowrap}
+.k-CCLDD{background:#e3edfb}.k-ELS{background:#e2f3e8}.k-SGC{background:#fcebdd}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--soft);margin-top:10px}
+.leg .chip{display:inline-block;margin:0 6px 0 0;font-weight:600}
+</style>
+<main id="calview" class="calv band" hidden>
+  <div class="wrap">
+    <a class="back" href="#" data-t="backCourses">← I miei corsi</a>
+    <h2 data-t="calTitle">Calendario delle lezioni</h2>
+    <p class="sum" data-t="calSub">Marzo – maggio 2027, tutti i corsi</p>
+    <div id="calMonths"></div>
+  </div>
+</main>
+
+<main id="research" hidden>
+  <section class="rhead band">
+    <div class="wrap">
+      <div>
+        <a class="back" href="#" data-t="backTeach">← Didattica</a>
+        <h2 data-t="rTitle">Attività di ricerca</h2>
+        <div id="rProfile"></div>
+      </div>
+      <div>
+        <div class="box"><h3 data-t="rThemes">Temi di ricerca</h3><div id="rThemes"></div></div>
+        <div class="box"><h3 data-t="rLinks">Profili e archivi</h3><div id="rLinks"></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="rsec band" style="--c:var(--blue)">
+    <div class="wrap">
+      <div class="sub scroll" role="tablist" id="rTabs"></div>
+      <div class="rp pubs" data-p="pubs"><div id="rPubs"></div></div>
+      <div class="rp more" data-p="talks" hidden><div id="rTalks" class="talks"></div></div>
+      <div class="rp more" data-p="proj" hidden><div id="rProjects"></div></div>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer class="band" style="padding-block:24px">
+  <div class="wrap">
+    <span>Prof. Simone Benvenuti · <span data-t="deptShort">Dipartimento di Giurisprudenza, Università Roma Tre</span></span>
+    <span id="upd"></span>
+  </div>
+</footer>
+
+<script>
+{
+/* ============================================================
+   DATI DEL SITO: per aggiornare il sito basta modificare qui.
+   Un testo bilingue si scrive { it: "...", en: "..." };
+   un testo uguale nelle due lingue si scrive "...".
+   ============================================================ */
+const AGGIORNATO = "2026-12-03";
+const PUBBLICATO = { it: "Pubblicato il calendario delle lezioni (3 marzo – 27 maggio 2027).", en: "The lecture timetable is now available (3 March – 27 May 2027)." };
+const CORSI = [
+  {
+    id: "ccldd",
+    sigla: "CCLDD",
+    nome: "Comparative Constitutional Law and Digital Democracy",
+    livello: "",
+    colore: "#1f3fbf",
+    semestre: { it: "II semestre 2026/27 · marzo–maggio 2027", en: "Second semester 2026/27 · March–May 2027" },
+    cfu: "", ssd: "",
+    orario: { it: "Mer 8–10 · Gio 12–14 · alcuni venerdì 8–10", en: "Wed 8–10 · Thu 12–14 · some Fridays 8–10" },
+    aula: { it: "Aula 204", en: "Room 204" },
+    piattaforma: { testo: "", url: "" },
+    descrizione: "",
+    obiettivi: "",
+    avvisi: [ { data: "2026-12-03", testo: PUBBLICATO, nuovo: true } ],
+    lezioni: [
+      { data: "2027-03-03", ora: "8–10", tema: "Introduction: constitution, constitutionalism" },
+      { data: "2027-03-04", ora: "12–14", tema: "Western constitutionalism · Legal and political constitutionalism" },
+      { data: "2027-03-10", ora: "8–10", tema: "Interwar constitutionalism and Weimar’s constitution" },
+      { data: "2027-03-11", ora: "12–14", tema: "Postwar constitutionalism: waves of democracy" },
+      { data: "2027-03-12", ora: "8–10", tema: "Constitutional democracy in crisis?" },
+      { data: "2027-03-17", ora: "8–10", tema: "" },
+      { data: "2027-03-18", ora: "12–14", tema: "" },
+      { data: "2027-03-24", ora: "8–10", tema: "" },
+      { data: "2027-03-25", ora: "12–14", tema: "" },
+      { data: "2027-03-26", ora: "8–10", tema: "" },
+      { data: "2027-03-31", ora: "8–10", tema: "" },
+      { data: "2027-04-01", ora: "12–14", tema: "" },
+      { data: "2027-04-07", ora: "8–10", tema: "" },
+      { data: "2027-04-08", ora: "12–14", tema: "" },
+      { data: "2027-04-14", ora: "8–10", tema: "" },
+      { data: "2027-04-16", ora: "8–10", tema: "" },
+      { data: "2027-04-21", ora: "8–10", tema: "" },
+      { data: "2027-04-22", ora: "12–14", tema: "" },
+      { data: "2027-04-28", ora: "8–10", tema: "" },
+      { data: "2027-04-29", ora: "12–14", tema: "" },
+      { data: "2027-05-05", ora: "8–10", tema: "" },
+      { data: "2027-05-06", ora: "12–14", tema: "" },
+      { data: "2027-05-12", ora: "8–10", tema: "" },
+      { data: "2027-05-13", ora: "12–14", tema: "" },
+      { data: "2027-05-19", ora: "8–10", tema: "" },
+      { data: "2027-05-20", ora: "12–14", tema: "" },
+      { data: "2027-05-26", ora: "8–10", tema: "" },
+      { data: "2027-05-27", ora: "12–14", tema: "" }
+    ],
+    materiali: [
+      { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
+      { gruppo: { it: "Letture", en: "Readings" }, voci: [] }
+    ],
+    esame: "",
+    appelli: [],
+    testi: []
+  },
+  {
+    id: "sgc",
+    sigla: "SGC",
+    nome: "Sistemi Giuridici Comparati",
+    livello: "",
+    colore: "#b4232f",
+    semestre: { it: "II semestre 2026/27 · marzo–maggio 2027", en: "Second semester 2026/27 · March–May 2027" },
+    cfu: "", ssd: "",
+    orario: { it: "Mer 14–16 · Gio 8–10", en: "Wed 14–16 · Thu 8–10" },
+    aula: { it: "Aula 5, Polo di Ostia", en: "Room 5, Ostia campus" },
+    piattaforma: { testo: "", url: "" },
+    descrizione: "",
+    obiettivi: "",
+    avvisi: [ { data: "2026-12-03", testo: PUBBLICATO, nuovo: true } ],
+    lezioni: [
+      { data: "2027-03-03", ora: "14–16", tema: "" },
+      { data: "2027-03-04", ora: "8–10", tema: "" },
+      { data: "2027-03-10", ora: "14–16", tema: "" },
+      { data: "2027-03-11", ora: "8–10", tema: "" },
+      { data: "2027-03-17", ora: "14–16", tema: "" },
+      { data: "2027-03-18", ora: "8–10", tema: "" },
+      { data: "2027-03-24", ora: "14–16", tema: "" },
+      { data: "2027-03-25", ora: "8–10", tema: "" },
+      { data: "2027-03-31", ora: "14–16", tema: "" },
+      { data: "2027-04-01", ora: "8–10", tema: "" },
+      { data: "2027-04-07", ora: "14–16", tema: "" },
+      { data: "2027-04-08", ora: "8–10", tema: "" },
+      { data: "2027-04-21", ora: "14–16", tema: "" },
+      { data: "2027-04-22", ora: "8–10", tema: "" },
+      { data: "2027-04-28", ora: "14–16", tema: "" },
+      { data: "2027-04-29", ora: "8–10", tema: "" },
+      { data: "2027-05-05", ora: "14–16", tema: "" },
+      { data: "2027-05-06", ora: "8–10", tema: "" },
+      { data: "2027-05-12", ora: "14–16", tema: "" },
+      { data: "2027-05-13", ora: "8–10", tema: "" },
+      { data: "2027-05-19", ora: "14–16", tema: "" },
+      { data: "2027-05-20", ora: "8–10", tema: "" },
+      { data: "2027-05-26", ora: "14–16", tema: "" },
+      { data: "2027-05-27", ora: "8–10", tema: "" }
+    ],
+    materiali: [
+      { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
+      { gruppo: { it: "Letture", en: "Readings" }, voci: [] }
+    ],
+    esame: "",
+    appelli: [],
+    testi: []
+  },
+  {
+    id: "els",
+    sigla: "ELS",
+    nome: "Eurasian Legal Systems",
+    livello: "",
+    colore: "#0e7490",
+    semestre: { it: "II semestre 2026/27 · marzo–maggio 2027", en: "Second semester 2026/27 · March–May 2027" },
+    cfu: "", ssd: "",
+    orario: { it: "Mer 10–12 · Gio 14–16 · alcuni lunedì 10–12", en: "Wed 10–12 · Thu 14–16 · some Mondays 10–12" },
+    aula: { it: "Aula 278", en: "Room 278" },
+    piattaforma: { testo: "", url: "" },
+    descrizione: "",
+    obiettivi: "",
+    avvisi: [ { data: "2026-12-03", testo: PUBBLICATO, nuovo: true } ],
+    lezioni: [
+      { data: "2027-03-03", ora: "10–12", tema: "" },
+      { data: "2027-03-04", ora: "14–16", tema: "" },
+      { data: "2027-03-08", ora: "10–12", tema: "" },
+      { data: "2027-03-10", ora: "10–12", tema: "" },
+      { data: "2027-03-11", ora: "14–16", tema: "" },
+      { data: "2027-03-15", ora: "10–12", tema: "" },
+      { data: "2027-03-17", ora: "10–12", tema: "" },
+      { data: "2027-03-24", ora: "10–12", tema: "" },
+      { data: "2027-03-25", ora: "14–16", tema: "" },
+      { data: "2027-03-31", ora: "10–12", tema: "" },
+      { data: "2027-04-01", ora: "14–16", tema: "" },
+      { data: "2027-04-07", ora: "10–12", tema: "" },
+      { data: "2027-04-08", ora: "14–16", tema: "" },
+      { data: "2027-04-12", ora: "10–12", tema: "" },
+      { data: "2027-04-14", ora: "10–12", tema: "" },
+      { data: "2027-04-19", ora: "10–12", tema: "" },
+      { data: "2027-04-21", ora: "10–12", tema: "" },
+      { data: "2027-04-22", ora: "14–16", tema: "" },
+      { data: "2027-04-28", ora: "10–12", tema: "" },
+      { data: "2027-04-29", ora: "14–16", tema: "" },
+      { data: "2027-05-05", ora: "10–12", tema: "" },
+      { data: "2027-05-06", ora: "14–16", tema: "" },
+      { data: "2027-05-12", ora: "10–12", tema: "" },
+      { data: "2027-05-13", ora: "14–16", tema: "" },
+      { data: "2027-05-19", ora: "10–12", tema: "" },
+      { data: "2027-05-20", ora: "14–16", tema: "" },
+      { data: "2027-05-26", ora: "10–12", tema: "" },
+      { data: "2027-05-27", ora: "14–16", tema: "" }
+    ],
+    materiali: [
+      { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
+      { gruppo: { it: "Letture", en: "Readings" }, voci: [] }
+    ],
+    esame: "",
+    appelli: [],
+    testi: []
+  }
+];
+
+/* ATTIVITÀ DI RICERCA
+   tipo delle pubblicazioni: "monografia", "curatela", "capitolo", "articolo", "cronaca", "altro"
+   lingua: "IT", "EN", "FR", "SP"
+   paese (solo per le cronache): "HU", "SK", "CZ" */
+const RICERCA = {
+  // Per un link nel testo: [testo del link](https://indirizzo)
+  profilo: {
+    it: "Simone Benvenuti è professore associato di Diritto costituzionale comparato. Ha conseguito il dottorato di ricerca in Teoria dello Stato e istituzioni politiche comparate presso la Sapienza Università di Roma. È stato poi Marie Curie Fellow presso la [Central European University](https://www.ceu.edu/) (Budapest) e ricercatore presso il [Judicial Studies Institute](https://justin.law.muni.cz/en) della Masaryk University (Brno). È membro del Governing Board della [Justice Administration Research Association (JAR-A)](https://jar-association.eu/) e referente per Roma Tre del [Legal Research Network (LRN)](https://www.rug.nl/rechten/onderzoek/samenwerkingsverbanden/legal-research-network/).",
+    en: "Simone Benvenuti is Associate Professor of Comparative Constitutional Law. He earned his PhD in Theory of the State and Comparative Political Institutions at Sapienza University of Rome. He was then a Marie Curie Fellow at [Central European University](https://www.ceu.edu/) (Budapest) and a researcher at the [Judicial Studies Institute](https://justin.law.muni.cz/en) of Masaryk University (Brno). He is a member of the Governing Board of the [Justice Administration Research Association (JAR-A)](https://jar-association.eu/) and Roma Tre contact point of the [Legal Research Network (LRN)](https://www.rug.nl/rechten/onderzoek/samenwerkingsverbanden/legal-research-network/)."
+  },
+  temi: [
+    { it: "Diritto costituzionale comparato", en: "Comparative constitutional law" },
+    { it: "Amministrazione della giustizia", en: "Justice administration" },
+    { it: "Storia costituzionale", en: "Constitutional history" },
+    { it: "Sistemi giuridici dell'Europa orientale e dell'Asia centrale", en: "East European and Central Asian legal systems" },
+    { it: "Libertà accademica", en: "Academic freedom" }
+  ],
+  profili: [
+    { nome: { it: "Pagina istituzionale Roma Tre", en: "Roma Tre faculty page" }, url: "https://giurisprudenza.uniroma3.it/persone/dGZIZDg4UVd5MFZhRmRSWmE5c1Y1a0lGNDVCSUVHa3F6eWNzR3c1QTJUMD0=/profilo/" },
+    { nome: { it: "IRIS Roma Tre (archivio delle pubblicazioni)", en: "IRIS Roma Tre (publications repository)" }, url: "https://iris.uniroma3.it/cris/rp/rp60297" }
+  ],
+  notaPubblicazioni: { it: "Pubblicazioni degli ultimi anni (2023–2026).", en: "Recent publications (2023–2026). Titles are given in the original language." },
+  pubblicazioni: [
+    { lingua: "EN", anno: 2026, tipo: "curatela", autori: "S. Benvenuti, L. Siclari (a cura di)", titolo: "Duties. Responsibility, Obligations and the Limits of Rights", sede: "Roma, 2026", url: "https://romatrepress.uniroma3.it/" },
+    { lingua: "IT", anno: 2026, tipo: "curatela", autori: "S. Benvenuti, G. Fontana, S. Zolea (a cura di)", titolo: "Le transizioni della costituzione materiale nel XXI secolo", sede: "Roma, Roma TrE-Press, 2026", url: "https://romatrepress.uniroma3.it/libro/le-transizioni-della-costituzione-materiale-nel-xxi-secolo/" },
+    { lingua: "IT", anno: 2025, tipo: "curatela", autori: "S. Benvenuti, G. Rossetti (a cura di)", titolo: "La garanzia. Tradizioni storiche e modelli", sede: "Atti delle Diciannovesime Giornate di studio Roma Tre – Poitiers, Roma, Roma TrE-Press, 2025", url: "https://romatrepress.uniroma3.it/wp-content/uploads/2025/05/LA-GARANZIA.-TRADIZIONI-STORICHE-E-MODELLI-1.pdf" },
+    { lingua: "EN", anno: 2026, tipo: "capitolo", autori: "S. Benvenuti, L. Siclari", titolo: "Duties: Responsibility, Obligations and the Limits of Rights", sede: "in S. Benvenuti, L. Siclari (a cura di), Duties. Responsibility, Obligations and the Limits of Rights, Roma, 2026, pp. 11-14", url: "https://romatrepress.uniroma3.it/" },
+    { lingua: "IT", anno: 2026, tipo: "capitolo", autori: "S. Benvenuti, G. Fontana, S. Zolea", titolo: "La costituzione in senso materiale in transizione", sede: "in S. Benvenuti, G. Fontana, S. Zolea (a cura di), Le transizioni della costituzione materiale nel XXI secolo, Roma, Roma TrE-Press, 2026, pp. 11-34", url: "https://romatrepress.uniroma3.it/libro/le-transizioni-della-costituzione-materiale-nel-xxi-secolo/" },
+    { lingua: "IT", anno: 2025, tipo: "capitolo", autori: "S. Benvenuti, G. Rossetti", titolo: "Prefazione", sede: "in S. Benvenuti, G. Rossetti (a cura di), La garanzia. Tradizioni storiche e modelli, Atti delle Diciannovesime Giornate di studio Roma Tre – Poitiers, Roma, Roma TrE-Press, 2025, p. 11", url: "https://romatrepress.uniroma3.it/wp-content/uploads/2025/05/LA-GARANZIA.-TRADIZIONI-STORICHE-E-MODELLI-1.pdf" },
+    { lingua: "FR", anno: 2026, tipo: "capitolo", autori: "S. Benvenuti, A. de Nicola", titolo: "La préservation de la Constitution. Italie", sede: "in J.-P. Derosier (dir.), La préservation de la Constitution, Les Cahiers du FORINCIP, 2026", url: "https://univ-droit.fr/recherche/actualites-de-la-recherche/parutions/62495-la-preservation-de-la-constitution" },
+    { lingua: "FR", anno: 2025, tipo: "capitolo", autori: "S. Benvenuti, A. de Nicola", titolo: "La législation déléguée. Italie", sede: "in J.-P. Derosier (dir.), La législation déléguée, Les Cahiers du FORINCIP, 2025", url: "https://univ-droit.fr/recherche/actualites-de-la-recherche/parutions/58276-la-legislation-deleguee" },
+    { lingua: "IT", anno: 2025, tipo: "capitolo", autori: "S. Benvenuti", titolo: "Sub Allegato III, punto 7 [migrazione, asilo e gestione del controllo delle frontiere]", sede: "in A. Mantelero, G. Resta, G.M. Riccio (a cura di), Intelligenza artificiale. Commentario. Regolamento (UE) 2024/1689 – AI Act, Milano, Wolters Kluwer–IPSOA, 2025", url: "https://shop.seac.it/ipsoa/12166-intelligenza-artificiale-commentario-9788821786013.html" },
+    { lingua: "IT", anno: 2025, tipo: "capitolo", autori: "S. Benvenuti", titolo: "Sub Allegato III, punto 8, lettera b) [sistemi di IA destinati a influenzare l’esito di elezioni o referendum]", sede: "in A. Mantelero, G. Resta, G.M. Riccio (a cura di), Intelligenza artificiale. Commentario. Regolamento (UE) 2024/1689 – AI Act, Milano, Wolters Kluwer–IPSOA, 2025", url: "https://shop.seac.it/ipsoa/12166-intelligenza-artificiale-commentario-9788821786013.html" },
+    { lingua: "EN", anno: 2024, tipo: "capitolo", autori: "S. Benvenuti", titolo: "Fundamental Rights and Outer Space", sede: "in S. Zolea (ed.), Comparative Visions in Space Law, Roma, Roma TrE-Press, 2024, pp. 73-91", url: "https://doi.org/10.13134/979-12-5977-376-0" },
+    { lingua: "IT", anno: 2023, tipo: "capitolo", autori: "S. Benvenuti", titolo: "L’articolo IV della Carta Democratica Interamericana alla luce degli strumenti europei di contrasto ai fenomeni di indebolimento democratico", sede: "in C. Altavilla (coord.), Democracia, Estado de Derecho y Derechos Humanos en América Latina: escenarios y perspectivas a 20 años de la aprobación de la Carta Democrática Interamericana, Santiago, 2023, pp. 85-97", url: "https://www.marcialpons.es/libros/democracia-estado-de-derecho-y-derechos-humanos-en-america-latina/9789564074252/" },
+    { lingua: "EN", anno: 2026, tipo: "articolo", autori: "S. Benvenuti, S. Zolea", titolo: "Legal Comparison as a Tool to Sketch New Rules and Institutions for a Space Society", sede: "in International Journal for the Semiotics of Law, 2026, special issue", url: "https://link.springer.com/article/10.1007/s11196-026-10485-y" },
+    { lingua: "IT", anno: 2026, tipo: "articolo", autori: "S. Benvenuti", titolo: "Le elezioni ungheresi del 12 aprile 2026", sede: "in federalismi.it, 2026", url: "https://www.federalismi.it/nv14/articolo-documento.cfm?Artid=53399" },
+    { lingua: "IT", anno: 2025, tipo: "articolo", autori: "S. Benvenuti", titolo: "La libertà accademica alla prova della seconda presidenza Trump: Harvard v. Department of Health and Human Services, et al. (D. Mass. 2025)", sede: "in Osservatorio costituzionale, 2025, 6", url: "https://www.osservatorioaic.it/it/osservatorio/ultimi-contributi-pubblicati/simone-benvenuti/la-liberta-accademica-alla-prova-della-seconda-presidenza-trump-harvard-v-department-of-health-and-human-services-et-al-d-mass-2025" },
+    { lingua: "IT", anno: 2025, tipo: "articolo", autori: "S. Benvenuti", titolo: "Tutele del Primo emendamento e limiti dell’azione dell’amministrazione federale. La decisione AAUP et al. v. Rubio et al. sull’espulsione degli studenti universitari stranieri", sede: "in Nomos. Le attualità nel diritto, 2025, 3", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-tutele-del-primo-emendamento-e-limiti-dellazione-dellamministrazione-federale-la-decisione-aaup-et-al-v-rubio-et-al-sullespulsione-degli-studenti-universitari-stranieri/" },
+    { lingua: "IT", anno: 2025, tipo: "articolo", autori: "S. Benvenuti", titolo: "Le elezioni della Camera dei deputati della Repubblica ceca del 3 e 4 ottobre 2025", sede: "in federalismi.it, 2025", url: "https://www.federalismi.it/nv14/articolo-documento.cfm?Artid=52812" },
+    { lingua: "IT", anno: 2025, tipo: "articolo", autori: "S. Benvenuti", titolo: "Fenomeni di regressione costituzionale in Europa, il caso ungherese", sede: "in Giustizia insieme, 20 febbraio 2025", url: "https://www.giustiziainsieme.it/articolo/3400-fenomeni-di-regressione-costituzionale-in-europa-il-caso-ungherese-simone-benvenuti" },
+    { lingua: "IT", anno: 2024, tipo: "articolo", autori: "S. Benvenuti", titolo: "L’integrità del voto di fronte alle nuove sfide tecnologiche", sede: "in Democrazia e Sicurezza, 2024", url: "http://democraziaesicurezza.eu/wp-content/uploads/2025/05/Editoriale-Benvenuti-1.pdf" },
+    { lingua: "EN", anno: 2023, tipo: "articolo", autori: "S. Benvenuti", titolo: "The Italian System of Judicial Governance: An Arena of Confronting Informal Practices and the Push Towards Formalization", sede: "in German Law Journal, 2023", url: "https://doi.org/10.1017/glj.2023.67" },
+    { lingua: "IT", anno: 2023, tipo: "articolo", autori: "S. Benvenuti", titolo: "Il posto delle giurisdizioni costituzionali nel XXI secolo tra funzione di garanzia della Costituzione e indirizzo politico-costituzionale", sede: "in Le giurisdizioni costituzionali nel XXI secolo: questioni attuali e prospettive future, in Rivista Gruppo di Pisa, 2023, 6, pp. 421-437", url: "https://www.gruppodipisa.it/images/rivista/pdf/Fascicolo_monografico_-_Le_giurisdizioni_costituzionali_nel_XXI_secolo.pdf" },
+    { lingua: "IT", anno: 2026, tipo: "cronaca", paese: "CZ", autori: "", titolo: "Il conflitto tra Presidente della Repubblica e Primo Ministro sulla rappresentanza internazionale dello Stato arriva di fronte alla Corte costituzionale", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/repubblica-ceca-simone-benvenuti-il-conflitto-tra-presidente-della-repubblica-e-primo-ministro-sulla-rappresentanza-internazionale-dello-stato-arriva-di-fronte-alla-corte-costituzionale/" },
+    { lingua: "IT", anno: 2026, tipo: "cronaca", paese: "SK", autori: "", titolo: "In bilico tra Est e Ovest, la Slovacchia continua a essere caratterizzata da polarizzazione politica e conflittualità istituzionale", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/slovacchia-simone-benvenuti-in-bilico-tra-est-e-ovest-la-slovacchia-continua-a-essere-caratterizzata-da-polarizzazione-politica-e-conflittualita-istituzionale/" },
+    { lingua: "IT", anno: 2026, tipo: "cronaca", paese: "HU", autori: "", titolo: "Avviato il cantiere per il ripristino dello Stato di diritto in Ungheria", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/ungheria-simone-benvenuti-avviato-il-cantiere-per-il-ripristino-dello-stato-di-diritto-in-ungheria/" },
+    { lingua: "IT", anno: 2026, tipo: "cronaca", paese: "CZ", autori: "", titolo: "I limiti della discrezionalità presidenziale alla prova della formazione del Governo Babiš II", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/repubblica-ceca-simone-benvenuti-i-limiti-della-discrezionalita-presidenziale-alle-prova-della-formazione-del-governo-babis-ii/" },
+    { lingua: "IT", anno: 2026, tipo: "cronaca", paese: "SK", autori: "", titolo: "In Slovacchia il 2026 si apre all’insegna dell’instabilità politica", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/slovacchia-simone-benvenuti-in-slovacchia-il-2026-si-apre-allinsegna-dellinstabilita-politica/" },
+    { lingua: "IT", anno: 2026, tipo: "cronaca", paese: "HU", autori: "", titolo: "Una nuova pagina della storia dell’Ungheria: la vittoria di Tisza apre una stagione di transizione", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/ungheria-simone-benvenuti-una-nuova-pagina-della-storia-dellungheria-la-vittoria-di-tisza-apre-una-stagione-di-transizione/" },
+    { lingua: "IT", anno: 2025, tipo: "cronaca", paese: "HU", autori: "", titolo: "A pochi mesi dalle elezioni ungheresi, Fidesz punta sulla propaganda online", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/ungheria-simone-benvenuti-a-pochi-mesi-dalle-elezioni-ungheresi-fidesz-punta-sulla-propaganda-online/" },
+    { lingua: "IT", anno: 2025, tipo: "cronaca", paese: "CZ", autori: "", titolo: "Dopo l’attesa vittoria elettorale di ANO, si insedia il Governo Babiš II", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-vittoria-elettorale-ano-governo-babisii/" },
+    { lingua: "IT", anno: 2025, tipo: "cronaca", paese: "SK", autori: "", titolo: "Fico accelera la realizzazione del programma legislativo e vara un’importante riforma costituzionale", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-fico-realizzazione-programma-legislativo-riforma-costituzionale/" },
+    { lingua: "IT", anno: 2025, tipo: "cronaca", paese: "CZ", autori: "", titolo: "Il tema della sicurezza informatica domina la campagna per le elezioni ceche di ottobre", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/repubblica-ceca-simone-benvenuti-il-tema-della-sicurezza-informatica-domina-la-campagna-per-le-elezioni-ceche-di-ottobre/" },
+    { lingua: "IT", anno: 2025, tipo: "cronaca", paese: "HU", autori: "", titolo: "L’Ungheria verso le elezioni: di fronte alla crisi di Fidesz, Orbán guarda all’àncora statunitense", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-ungheria-crisi-fidesz-orban-guarda-statiuniti/" },
+    { lingua: "IT", anno: 2025, tipo: "cronaca", paese: "SK", autori: "", titolo: "La crisi della coalizione di maggioranza riapre un periodo di instabilità del Governo slovacco", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/slovacchia-simone-benvenuti-la-crisi-della-coalizione-di-maggioranza-riapre-un-periodo-di-instabilita-del-governo-slovacco/" },
+    { lingua: "IT", anno: 2025, tipo: "cronaca", paese: "CZ", autori: "", titolo: "I partiti cechi preparano il campo per le elezioni politiche dell’autunno", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/repubblica-ceca-simone-benvenuti-i-partiti-cechi-preparano-il-campo-per-le-elezioni-politiche-dellautunno/" },
+    { lingua: "IT", anno: 2025, tipo: "cronaca", paese: "SK", autori: "", titolo: "La Slovacchia verso un deterioramento generalizzato degli standard democratici e dello Stato di diritto", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/slovacchia-simone-benvenuti-la-slovacchia-verso-un-deterioramento-generalizzato-degli-standard-democratici-e-dello-stato-di-diritto/" },
+    { lingua: "IT", anno: 2025, tipo: "cronaca", paese: "HU", autori: "", titolo: "Quindici anni di governo Fidesz delineano la realtà di un’Ungheria polarizzata", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/ungheria-simone-benvenuti-quindici-anni-di-governo-fidesz-delineano-la-realta-di-unungheria-polarizzata/" },
+    { lingua: "IT", anno: 2024, tipo: "cronaca", paese: "HU", autori: "", titolo: "L’egemonia del partito Fidesz per la prima volta minacciata, ma la vittoria di Trump stimola l’attivismo del Governo ungherese sul piano internazionale", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-egemonia-del-partito-fidesz-prima-volta-minacciata/" },
+    { lingua: "IT", anno: 2024, tipo: "cronaca", paese: "CZ", autori: "", titolo: "L’esito delle elezioni regionali e del Senato conduce a una frattura nella coalizione di Governo nella Repubblica Ceca", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-esito-elezioni-frattura-coalizione-di-governo/" },
+    { lingua: "IT", anno: 2024, tipo: "cronaca", paese: "SK", autori: "", titolo: "Le divergenze tra Pellegrini e Fico e la crisi di SNS mettono a nudo le difficoltà della coalizione di Governo", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-divergenze-pellegrini-fico-difficolta-coalizione-di-governo/" },
+    { lingua: "IT", anno: 2024, tipo: "cronaca", paese: "CZ", autori: "", titolo: "Le elezioni europee nella Repubblica ceca certificano la vittoria di ANO e l’indebolimento delle forze della coalizione di Governo", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-le-elezioni-europee-certificano-la-vittoria-di-ano/" },
+    { lingua: "IT", anno: 2024, tipo: "cronaca", paese: "SK", autori: "", titolo: "A un mese dalle elezioni europee, l’attentato al Primo Ministro Robert Fico acuisce le tensioni politiche in Slovacchia", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-attentato-robert-fico-acuisce-tensioni-politiche/" },
+    { lingua: "IT", anno: 2024, tipo: "cronaca", paese: "HU", autori: "", titolo: "L’avvio di una nuova stagione politica in Ungheria a venti anni dall’ingresso nell’Unione europea?", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-avvio-nuova-stagione-politica-ungheria/" },
+    { lingua: "IT", anno: 2024, tipo: "cronaca", paese: "HU", autori: "", titolo: "A poche settimane dalle elezioni europee, gli affaires Novák Magyar generano un terremoto politico in Ungheria", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/benvenuti-affaires-novak-magyar-generano-terremoto-politico/" },
+    { lingua: "IT", anno: 2024, tipo: "cronaca", paese: "SK", autori: "", titolo: "Peter Pellegrini è eletto alla presidenza slovacca, mentre la crescente polarizzazione impatta sui rapporti tra gli organi costituzionali", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/benvenuti-peter-pellegrini-eletto-alla-presidenza-slovacca/" },
+    { lingua: "IT", anno: 2024, tipo: "cronaca", paese: "CZ", autori: "", titolo: "Una campagna elettorale sottotono prepara la Repubblica Ceca alle elezioni europee", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/repubblica-ceca-simone-benvenuti-campagna-elezioni-europee/" },
+    { lingua: "IT", anno: 2023, tipo: "cronaca", paese: "SK", autori: "", titolo: "Il successo elettorale di Smer e la fiducia al Governo Fico IV inaugurano l’autunno slovacco", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-successo-elettorale-smer-fiducia-governo-fico/" },
+    { lingua: "IT", anno: 2023, tipo: "cronaca", paese: "CZ", autori: "", titolo: "Il Governo ceco in crisi di consenso affronta scelte difficili in materia di bilancio", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-governo-ceco-crisi-consenso-affronta-scelte-difficili/" },
+    { lingua: "IT", anno: 2023, tipo: "cronaca", paese: "HU", autori: "", titolo: "Raggiunto l’accordo sui fondi europei, il Parlamento ungherese approva la riforma sulla “protezione della sovranità”", sede: "", url: "https://www.nomos-leattualitaneldiritto.it/nomos/simone-benvenuti-parlamento-approva-riforma-protezione-sovranita/" }
+  ],
+  progetti: [
+    { periodo: "2023–2026", programma: "PRIN 2022", titolo: "The EU's Impact on Democracy before and after Accession: Tools, Effectiveness and New Perspectives",
+      ruolo: { it: "Coordinatore dell'unità Roma Tre (PI: Antonia Baraggia)", en: "Coordinator, Roma Tre team (PI: Antonia Baraggia)" }, url: "" },
+    { periodo: "2021–2025", programma: "", titolo: "e-Delib. Démocratie et libertés à l’ère du numérique : vers la e-démocratie de droit",
+      ruolo: { it: "Coordinatore dell'unità Roma Tre (PI: Jean-Philippe Derosier e Ariane Vidal-Naquet)", en: "Coordinator, Roma Tre team (PIs: Jean-Philippe Derosier and Ariane Vidal-Naquet)" }, url: "" },
+    { periodo: "2021–2023", programma: "", titolo: "Formal and Informal Mechanisms of Accountability in Judicial Systems: Georgia and Italy",
+      ruolo: { it: "Coordinatore del progetto, con Nino Tsereteli", en: "Project coordinator, with Nino Tsereteli" }, url: "" }
+  ],
+  convegni: [
+    { inizio: "2026-12-13", fine: "2026-12-15", titolo: "22nd JIWP International Conference on Judicial Independence", luogo: "Université de Luxembourg" },
+    { inizio: "2026-11-26", fine: "", titolo: "La crisi della forma di governo francese nella V Repubblica, Seminario OSDE", luogo: "Roma Tre" },
+    { inizio: "2026-11-12", fine: "", titolo: "Francia – Italia. Due Costituzioni alla prova del tempo", luogo: "Roma Tre" },
+    { inizio: "2026-09-23", fine: "2026-09-24", titolo: "Les Devoirs, 22èmes journées Poitiers – Roma Tre « Jean Beauchard - Paolo M. Vecchi »", luogo: "Université de Poitiers" },
+    { inizio: "2026-07-06", fine: "2026-07-07", titolo: "The European Judiciary in times of crisis: old and new challenges", luogo: "King’s College, University of Cambridge" },
+    { inizio: "2026-06-16", fine: "", titolo: "Italy’s Referendum on Separating Judges and Prosecutors: Institutional Reform Meets Electoral Backlash", luogo: "Justice Administration Research Association" },
+    { inizio: "2026-03-19", fine: "2026-03-21", titolo: "11ème ForInCIP (Forum International sur la Constitution et les Institutions Politiques), Les transitions gouvernementales", luogo: "Université de Lille" },
+    { inizio: "2026-02-23", fine: "2026-02-24", titolo: "Il Pubblico Ministero nell’ordinamento e nel processo. Una comparazione tra Brasile e Italia", luogo: "LUISS" },
+    { inizio: "2025-07-01", fine: "2025-07-02", titolo: "Conference on the Application of the UN Convention on the International Sale of Goods (CISG): Chinese and Comparative Perspectives", luogo: { it: "University of International Business and Economics, Pechino",  en:  "University of International Business and Economics, Beijing" } },
+    { inizio: "2025-06-10", fine: "2025-06-13", titolo: "JAR-Association Conference, Judicial Systems in Transition: Reforms, Innovations and Justice", luogo: "Faculty of Law, University of Limoges" },
+    { inizio: "2025-03-20", fine: "2025-03-22", titolo: "10ème ForInCIP (Forum International sur la Constitution et les Institutions Politiques), La préservation de la Constitution", luogo: "Université de Lille" },
+    { inizio: "2024-10-18", fine: "2024-10-19", titolo: "Lo stato delle transizioni, V Conferenza Annuale di ICON•S Italia", luogo: { it: "Università di Trento",  en:  "University of Trento" } },
+    { inizio: "2024-10-09", fine: "", titolo: "Las perspectivas del Derecho público y privado en Cuba / Le prospettive del diritto pubblico e privato a Cuba", luogo: "Roma Tre" },
+    { inizio: "2024-09-24", fine: "2024-09-25", titolo: "Resilience, XVI Legal Research Network Conference", luogo: "Uppsala" },
+    { inizio: "2024-04-12", fine: "", titolo: "IV Convegno di Giustizia Insieme “La magistratura e l’indipendenza” (in memoria di Giacomo Matteotti)", luogo: "" },
+    { inizio: "2024-03-21", fine: "2024-03-23", titolo: "9ème ForInCIP (Forum International sur la Constitution et les Institutions Politiques), La législation déléguée", luogo: "Université de Lille" },
+    { inizio: "2026-02-19", fine: "", titolo: "Verso la riforma del Titolo IV, parte seconda, della Costituzione?", luogo: "Roma Tre" },
+    { inizio: "2025-09-24", fine: "2025-09-25", titolo: "I poteri / Les pouvoirs, XXI giornate Roma Tre – Poitiers", luogo: "Roma Tre" },
+    { inizio: "2025-09-23", fine: "2025-09-24", titolo: "Duties, XVII Legal Research Network Conference", luogo: "Roma Tre" },
+    { inizio: "2025-02-28", fine: "", titolo: "La Democrazia dell’Astensione", luogo: "Roma Tre" },
+    { inizio: "2025-02-26", fine: "", titolo: "Le transizioni della Costituzione materiale nel XXI secolo", luogo: "Roma Tre" },
+    { inizio: "2024-11-28", fine: "", titolo: "The EU's Impact on Democracy before and after Accession: Tools, Effectiveness and New Perspectives (internal workshop)", luogo: "Roma Tre" },
+    { inizio: "2024-11-28", fine: "", titolo: "Dialogues on European Enlargement", luogo: "Roma Tre" },
+    { inizio: "2024-07-10", fine: "", titolo: "Seizing the constitutional moment: implications for state capacity and institutional resilience, panel, 2024 ICON·S Annual Conference", luogo: "IE University Law School, Madrid" },
+    { inizio: "2024-06-12", fine: "2024-06-14", titolo: "Summer School E-Delib", luogo: "Roma Tre" },
+    { inizio: "2024-02-16", fine: "", titolo: "“Si vis pacem, para bellum”? La guerra e le democrazie europee, Convegno annuale OSDE", luogo: "Roma Tre" }
+  ]
+};
+const TIPI = {
+  monografia: { it: "Monografie", en: "Monographs" },
+  curatela: { it: "Curatele", en: "Edited volumes" },
+  capitolo: { it: "Contributi in volume", en: "Book chapters" },
+  articolo: { it: "Articoli in rivista", en: "Journal articles" },
+  cronaca: { it: "Cronache costituzionali", en: "Constitutional chronicles" },
+  altro: { it: "Altro", en: "Other" }
+};
+const PAESI = [
+  ["HU", { it: "Ungheria", en: "Hungary" }],
+  ["SK", { it: "Slovacchia", en: "Slovakia" }],
+  ["CZ", { it: "Repubblica ceca", en: "Czech Republic" }]
+];
+const NOTE_TIPI = {
+  cronaca: { it: "Pubblicate periodicamente nella rubrica “Cronache costituzionali” della rivista [Nomos. Le attualità nel diritto](https://nomos-leattualitaneldiritto.it).", en: "Published regularly in the “Cronache costituzionali” section of the journal [Nomos. Le attualità nel diritto](https://nomos-leattualitaneldiritto.it)." }
+};
+
+/* CALENDARIO GENERALE (marzo–maggio 2027), come nel file Word */
+const CAL_MESI = ["2027-03", "2027-04", "2027-05"];
+const CAL_LEZIONI = {"2027-03-03": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-03-04": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"],
+  "2027-03-08": ["10-12 ELS"],
+  "2027-03-10": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-03-11": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"],
+  "2027-03-12": ["8-10 CCLDD"],
+  "2027-03-15": ["10-12 ELS"],
+  "2027-03-17": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-03-18": ["8-10 SGC", "12-14 CCLDD"],
+  "2027-03-24": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-03-25": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"],
+  "2027-03-26": ["8-10 CCLDD"],
+  "2027-03-31": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-04-01": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"],
+  "2027-04-07": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-04-08": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"],
+  "2027-04-12": ["10-12 ELS"],
+  "2027-04-14": ["8-10 CCLDD", "10-12 ELS"],
+  "2027-04-16": ["8-10 CCLDD"],
+  "2027-04-19": ["10-12 ELS"],
+  "2027-04-21": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-04-22": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"],
+  "2027-04-28": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-04-29": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"],
+  "2027-05-05": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-05-06": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"],
+  "2027-05-12": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-05-13": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"],
+  "2027-05-19": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-05-20": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"],
+  "2027-05-26": ["8-10 CCLDD", "10-12 ELS", "14-16 SGC"],
+  "2027-05-27": ["8-10 SGC", "12-14 CCLDD", "14-16 ELS"]};
+
+/* Testi fissi dell'interfaccia nelle due lingue */
+const T = {
+  it: { dept: "Dipartimento di Giurisprudenza, Università degli Studi Roma Tre", deptShort: "Dipartimento di Giurisprudenza, Università Roma Tre", email: "Email",
+    news: "Ultimi avvisi", courses: "I miei corsi", coursesAria: "Corsi", sections: "Sezioni del corso",
+    tabs: { avvisi: "Avvisi", info: "Informazioni", calendario: "Calendario", materiali: "Materiali", esame: "Esame" },
+    noNews: "Nessun avviso al momento.", isNew: "Nuovo", about: "Di cosa parla il corso", goals: "Obiettivi",
+    semester: "Semestre", credits: "Crediti", schedule: "Orario", room: "Aula", platform: "Piattaforma",
+    tbd: "Da definire", descSoon: "Descrizione in arrivo.", goalsSoon: "Obiettivi in arrivo.", calSoon: "Calendario in arrivo.",
+    lessons: "lezioni", hours: "ore", range: (a,b) => `dal ${a} al ${b}`, gap: (a,b) => `Nessuna lezione dal ${a} al ${b}`,
+    next: "Prossima", lesson: "Lezione", at: "ore ",
+    search: "Cerca tra i materiali…", noRes: "Nessun risultato in questa sezione.", matSoon: "Materiale in arrivo.",
+    exam: "Modalità d'esame", examSoon: "Informazioni in arrivo.", books: "Testi consigliati", booksSoon: "Bibliografia in arrivo.",
+    sessions: "Prossimi appelli", sessSoon: "Date degli appelli in arrivo.", th: ["Data","Ora","Aula","Note"], updated: "Ultimo aggiornamento",
+    toResearch: "Attività di ricerca →", calLink: "Calendario", backCourses: "← I miei corsi", calTitle: "Calendario delle lezioni", calSub: "Marzo – maggio 2027, tutti i corsi", legend: "Legenda", toTeach: "← Didattica", backTeach: "← Didattica", rTitle: "Attività di ricerca",
+    rThemes: "Temi di ricerca", rLinks: "Profili e archivi", rPubs: "Pubblicazioni", rProjects: "Progetti di ricerca", rTalks: "Convegni e seminari", rTalksP: "Partecipazione", rTalksO: "Organizzazione", upcoming: "In programma",
+    profSoon: "Presentazione dell'attività di ricerca in arrivo.", themesSoon: "In arrivo.", linksSoon: "Link ai profili in arrivo.",
+    pubsSoon: "Elenco delle pubblicazioni in arrivo.", projSoon: "In arrivo.", talksSoon: "In arrivo.",
+    pubSearch: "Cerca per titolo, autore, rivista…", all: "Tutte", pubN: n => n === 1 ? "1 pubblicazione" : `${n} pubblicazioni`, noPub: "Nessuna pubblicazione corrisponde alla ricerca." },
+  en: { dept: "Department of Law, Roma Tre University", deptShort: "Department of Law, Roma Tre University", email: "Email",
+    news: "Latest announcements", courses: "My courses", coursesAria: "Courses", sections: "Course sections",
+    tabs: { avvisi: "Announcements", info: "Course info", calendario: "Timetable", materiali: "Materials", esame: "Exam" },
+    noNews: "No announcements at the moment.", isNew: "New", about: "About the course", goals: "Learning outcomes",
+    semester: "Semester", credits: "Credits", schedule: "Schedule", room: "Room", platform: "Platform",
+    tbd: "To be confirmed", descSoon: "Description coming soon.", goalsSoon: "Learning outcomes coming soon.", calSoon: "Timetable coming soon.",
+    lessons: "lectures", hours: "hours", range: (a,b) => `from ${a} to ${b}`, gap: (a,b) => `No lectures from ${a} to ${b}`,
+    next: "Next", lesson: "Lecture", at: "",
+    search: "Search materials…", noRes: "No results in this section.", matSoon: "Materials coming soon.",
+    exam: "Assessment", examSoon: "Details coming soon.", books: "Reading list", booksSoon: "Reading list coming soon.",
+    sessions: "Upcoming exam sessions", sessSoon: "Exam dates coming soon.", th: ["Date","Time","Room","Notes"], updated: "Last updated",
+    toResearch: "Research →", calLink: "Calendar", backCourses: "← My courses", calTitle: "Lecture calendar", calSub: "March – May 2027, all courses", legend: "Legend", toTeach: "← Teaching", backTeach: "← Teaching", rTitle: "Research",
+    rThemes: "Research interests", rLinks: "Profiles and repositories", rPubs: "Publications", rProjects: "Research projects", rTalks: "Conferences and seminars", rTalksP: "Participation", rTalksO: "Organisation", upcoming: "Upcoming",
+    profSoon: "Research profile coming soon.", themesSoon: "Coming soon.", linksSoon: "Profile links coming soon.",
+    pubsSoon: "Publication list coming soon.", projSoon: "Coming soon.", talksSoon: "Coming soon.",
+    pubSearch: "Search by title, author, journal…", all: "All", pubN: n => n === 1 ? "1 publication" : `${n} publications`, noPub: "No publications match your search." }
+};
+
+/* ============================================================ */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang = "it";
+try { lang = localStorage.getItem("lang") || (navigator.language || "it").slice(0,2); } catch (e) { lang = (navigator.language || "it").slice(0,2); }
+lang = lang === "it" ? "it" : "en";
+const t = () => T[lang];
+const L = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[lang] ?? v.it ?? "") : (v ?? "");
+const loc = () => lang === "it" ? "it-IT" : "en-GB";
+const parse = d => { const [y,m,g] = d.split("-").map(Number); return new Date(y, m-1, g); };
+const fmt = (d, o) => parse(d).toLocaleDateString(loc(), o || { day:"numeric", month:"short" });
+const dlong = d => d.toLocaleDateString(loc(), { day:"numeric", month:"long" });
+const range = (a, b) => {
+  const A = parse(a), full = { day:"numeric", month:"long", year:"numeric" };
+  if (!b || b === a) return A.toLocaleDateString(loc(), full);
+  const B = parse(b);
+  if (A.getMonth() === B.getMonth() && A.getFullYear() === B.getFullYear()) return `${A.getDate()}–${B.toLocaleDateString(loc(), full)}`;
+  return `${A.toLocaleDateString(loc(), { day:"numeric", month:"long" })} – ${B.toLocaleDateString(loc(), full)}`;
+};
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const DAY = 864e5;
+const monday = d => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const tbd = (v, msg) => L(v) ? esc(L(v)) : `<span class="tbd">${esc(msg || t().tbd)}</span>`;
+const SUB = ["avvisi","info","calendario","materiali","esame"];
+let cur = CORSI[0], tab = "avvisi", q = "";
+
+function renderStatic(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t()[el.dataset.t]; });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.getElementById("courseTabs").setAttribute("aria-label", t().coursesAria);
+  document.getElementById("upd").textContent = t().updated + ": " + fmt(AGGIORNATO, { day:"numeric", month:"long", year:"numeric" });
+  const all = CORSI.flatMap(c => c.avvisi.map(a => ({...a, c}))).sort((a,b) => b.data.localeCompare(a.data)).slice(0,5);
+  document.getElementById("allNews").innerHTML = all.length ? all.map(a =>
+    `<li><time>${esc(fmt(a.data))}</time><span>${a.nuovo ? `<span class="tag">${esc(t().isNew)}</span>` : ""}<a class="c" href="#${esc(a.c.id)}">${esc(L(a.c.nome))}</a> · ${esc(L(a.testo))}</span></li>`).join("")
+    : `<li class="empty">${esc(t().noNews)}</li>`;
+}
+
+const tabsEl = document.getElementById("courseTabs");
+function renderTabs(){
+  tabsEl.innerHTML = CORSI.map(c =>
+    `<button class="cc" role="tab" data-id="${esc(c.id)}" aria-selected="${c === cur}" style="--c:${esc(c.colore)}">
+      <span class="lv">${esc([c.sigla, L(c.livello)].filter(Boolean).join(" · "))}</span><h3>${esc(L(c.nome))}</h3>
+      <span class="meta">${esc(L(c.semestre))}${c.cfu ? " · " + esc(c.cfu) + " CFU" : ""}</span>
+      <span class="meta">${esc(L(c.orario))}${L(c.aula) ? " · " + esc(L(c.aula)) : ""}</span></button>`).join("");
+}
+
+function calendario(c){
+  const X = c.lezioni;
+  if (!X.length) return `<p class="empty">${esc(t().calSoon)}</p>`;
+  const ore = X.reduce((s,l) => { const [a,b] = l.ora.split("–").map(Number); return s + (b - a); }, 0);
+  const nextI = X.findIndex(l => parse(l.data) >= today);
+  let html = "", mese = "";
+  X.forEach((l,i) => {
+    const d = parse(l.data);
+    if (i > 0) {
+      const w0 = monday(parse(X[i-1].data)), w1 = monday(d);
+      if (Math.round((w1 - w0) / (7 * DAY)) > 1) {
+        const from = new Date(w0.getTime() + 7 * DAY), to = new Date(w1.getTime() - DAY);
+        html += `<li class="gap"><span class="d">—</span><span>${esc(t().gap(dlong(from), dlong(to)))}</span></li>`;
+      }
+    }
+    const m = d.toLocaleDateString(loc(), { month:"long", year:"numeric" });
+    if (m !== mese) { mese = m; html += `<li class="mh">${esc(m)}</li>`; }
+    const cls = i === nextI ? "next" : d < today ? "past" : "";
+    html += `<li class="${cls}"><span class="d">${esc(fmt(l.data))}<small>${esc(d.toLocaleDateString(loc(),{weekday:"long"}))}</small></span>
+      <span><span class="ora">${esc(t().at + l.ora)}</span>${i === nextI ? `<span class="tag">${esc(t().next)}</span>` : ""}<span class="n">${esc(t().lesson)} ${i+1}</span>${L(l.tema) ? `<span class="tema">${esc(L(l.tema))}</span>` : ""}</span></li>`;
+  });
+  const last = parse(X.at(-1).data);
+  return `<p class="sum"><b>${X.length}</b> ${esc(t().lessons)} · <b>${ore}</b> ${esc(t().hours)} · ${esc(t().range(dlong(parse(X[0].data)), dlong(last)))} ${last.getFullYear()}${L(c.aula) ? " · " + esc(L(c.aula)) : ""}</p><ul class="sched cal">${html}</ul>`;
+}
+
+function body(c){
+  const s = t();
+  if (tab === "avvisi") return c.avvisi.length ? `<ul class="sched">${c.avvisi.map(a =>
+    `<li><span class="d">${esc(fmt(a.data))}</span><span>${a.nuovo ? `<span class="tag">${esc(s.isNew)}</span>` : ""}${esc(L(a.testo))}</span></li>`).join("")}</ul>`
+    : `<p class="empty">${esc(s.noNews)}</p>`;
+  if (tab === "info") return `<div class="grid2"><div>
+      <h3>${esc(s.about)}</h3><p>${tbd(c.descrizione, s.descSoon)}</p>
+      <h3 style="margin-top:22px">${esc(s.goals)}</h3><p>${tbd(c.obiettivi, s.goalsSoon)}</p></div>
+      <dl class="facts">
+        <div><dt>${esc(s.semester)}</dt><dd>${tbd(c.semestre)}</dd></div>
+        <div><dt>${esc(s.credits)}</dt><dd>${c.cfu ? esc(c.cfu) + " CFU" + (c.ssd ? " · " + esc(c.ssd) : "") : tbd("")}</dd></div>
+        <div><dt>${esc(s.schedule)}</dt><dd>${tbd(c.orario)}</dd></div>
+        <div><dt>${esc(s.room)}</dt><dd>${tbd(c.aula)}</dd></div>
+        <div><dt>${esc(s.platform)}</dt><dd>${c.piattaforma.url ? `<a href="${esc(c.piattaforma.url)}">${esc(L(c.piattaforma.testo) || c.piattaforma.url)}</a>` : tbd("")}</dd></div>
+      </dl></div>`;
+  if (tab === "calendario") return calendario(c);
+  if (tab === "materiali") {
+    const k = q.trim().toLowerCase();
+    const groups = c.materiali.map(g => {
+      const v = g.voci.filter(x => !k || L(x.titolo).toLowerCase().includes(k));
+      return `<div><h4>${esc(L(g.gruppo))}</h4>${v.length
+        ? `<ul>${v.map(x => `<li><a href="${esc(x.url)}"><span>${esc(L(x.titolo))}</span><span class="ty">${esc(x.tipo)}</span></a></li>`).join("")}</ul>`
+        : `<p class="empty">${esc(k ? s.noRes : s.matSoon)}</p>`}</div>`;
+    }).join("");
+    return `<div class="find"><input id="q" type="search" placeholder="${esc(s.search)}" aria-label="${esc(s.search)}" value="${esc(q)}"></div><div class="mat">${groups}</div>`;
+  }
+  return `<div class="grid2"><div><h3>${esc(s.exam)}</h3><p>${tbd(c.esame, s.examSoon)}</p>
+      <h3 style="margin-top:22px">${esc(s.books)}</h3>${c.testi.length ? `<ul>${c.testi.map(x => `<li>${esc(L(x))}</li>`).join("")}</ul>` : `<p class="empty">${esc(s.booksSoon)}</p>`}</div>
+      <div><h3>${esc(s.sessions)}</h3>${c.appelli.length ? `<table class="stack"><thead><tr>${s.th.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>
+      ${c.appelli.map(a => `<tr><td class="nw">${esc(fmt(a.data,{day:"numeric",month:"long",year:"numeric"}))}</td><td class="nw">${esc(a.ora)}</td><td>${esc(L(a.aula))}</td><td>${esc(L(a.note))}</td></tr>`).join("")}
+      </tbody></table>` : `<p class="empty">${esc(s.sessSoon)}</p>`}</div></div>`;
+}
+
+const panel = document.getElementById("panel");
+function renderPanel(){
+  panel.style.setProperty("--c", cur.colore);
+  panel.innerHTML = `<div class="wrap">
+    <div class="ph"><h2>${esc(L(cur.nome))}</h2><p>${esc([cur.sigla, L(cur.livello), L(cur.semestre)].filter(Boolean).join(" · "))}</p></div>
+    <div class="sub scroll" role="tablist" aria-label="${esc(t().sections)}">${SUB.map(k =>
+      `<button role="tab" data-s="${k}" aria-selected="${k === tab}">${esc(t().tabs[k])}</button>`).join("")}</div>
+    <div id="pb">${body(cur)}</div></div>`;
+}
+
+/* ---------- Attività di ricerca ---------- */
+let pq = "", ptype = "";
+const $ = id => document.getElementById(id);
+const linkify = x => esc(x).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, txt, url) => `<a href="${url}">${txt}</a>`);
+const empty = m => `<p class="empty">${esc(m)}</p>`;
+
+const item = p => {
+  const ti = p.url ? `<a href="${esc(p.url)}">${esc(L(p.titolo))}</a>` : esc(L(p.titolo));
+  const cit = [p.autori ? esc(p.autori) : "", `<span class="pt">${ti}</span>`, L(p.sede) ? esc(L(p.sede)) : ""].filter(Boolean).join(", ");
+  return `<li class="pub"><span class="py">${esc(p.anno)}${p.lingua ? `<span class="lg" title="${esc(p.lingua)}">${esc(p.lingua)}</span>` : ""}</span><span>${cit}</span></li>`;
+};
+function pubList(){
+  const s = t(), k = pq.trim().toLowerCase();
+  const kind = p => TIPI[p.tipo] ? p.tipo : "altro";
+  const P = RICERCA.pubblicazioni
+    .filter(p => !ptype || kind(p) === ptype)
+    .filter(p => !k || [p.autori, L(p.titolo), L(p.sede), p.anno].join(" ").toLowerCase().includes(k));
+  if (!P.length) return `<p class="pcount">${esc(s.pubN(0))}</p>` + empty(s.noPub);
+  const html = Object.keys(TIPI).map(tp => {
+    const G = P.filter(p => kind(p) === tp).map((p,i) => [p,i]).sort((x,y) => (y[0].anno - x[0].anno) || (x[1] - y[1])).map(x => x[0]);
+    if (!G.length) return "";
+    return `<li class="grp"><h3>${esc(L(TIPI[tp]))} <span>${G.length}</span></h3>${NOTE_TIPI[tp] ? `<p class="gn">${linkify(L(NOTE_TIPI[tp]))}</p>` : ""}
+      ${tp === "cronaca" ? PAESI.map(([code, name]) => {
+        const H = G.filter(p => p.paese === code);
+        return H.length ? `<h4 class="ctry">${esc(L(name))} <span>${H.length}</span></h4><ul>${H.map(item).join("")}</ul>` : "";
+      }).join("") + (G.some(p => !PAESI.some(([c]) => c === p.paese)) ? `<ul>${G.filter(p => !PAESI.some(([c]) => c === p.paese)).map(item).join("")}</ul>` : "")
+      : `<ul>${G.map(item).join("")}</ul>`}</li>`;
+  }).join("");
+  return `<p class="pcount">${esc(s.pubN(P.length))}</p><ul class="plist">${html}</ul>`;
+}
+
+let rtab = "pubs";
+function renderRTabs(){
+  const s = t(), R = RICERCA;
+  const tabs = [["pubs", s.rPubs, R.pubblicazioni.length], ["talks", s.rTalks, R.convegni.length], ["proj", s.rProjects, R.progetti.length]];
+  $("rTabs").innerHTML = tabs.map(([k,l,n]) => `<button type="button" role="tab" data-r="${k}" aria-selected="${k === rtab}">${esc(l)}${n ? `<span class="cnt">${n}</span>` : ""}</button>`).join("");
+  document.querySelectorAll(".rp").forEach(p => { p.hidden = p.dataset.p !== rtab; });
+}
+function renderResearch(){
+  const s = t(), R = RICERCA;
+  renderRTabs();
+  const prof = L(R.profilo);
+  $("rProfile").innerHTML = prof ? prof.split(/\n\s*\n/).map(x => `<p>${linkify(x)}</p>`).join("") : empty(s.profSoon);
+  $("rThemes").innerHTML = R.temi.length ? `<ul class="chips">${R.temi.map(x => `<li>${esc(L(x))}</li>`).join("")}</ul>` : empty(s.themesSoon);
+  const links = R.profili.filter(x => x.url);
+  $("rLinks").innerHTML = links.length ? `<ul>${links.map(x => `<li><a href="${esc(x.url)}">${esc(L(x.nome))}</a></li>`).join("")}</ul>` : empty(s.linksSoon);
+  if (!R.pubblicazioni.length) $("rPubs").innerHTML = empty(s.pubsSoon);
+  else {
+    const types = Object.keys(TIPI).filter(k => R.pubblicazioni.some(p => (TIPI[p.tipo] ? p.tipo : "altro") === k));
+    $("rPubs").innerHTML = `${L(R.notaPubblicazioni) ? `<p class="pnote">${esc(L(R.notaPubblicazioni))}</p>` : ""}<div class="pf"><input id="pq" type="search" placeholder="${esc(s.pubSearch)}" aria-label="${esc(s.pubSearch)}" value="${esc(pq)}">
+      <div class="ty">${[["", s.all], ...types.map(k => [k, L(TIPI[k])])].map(([k,l]) => `<button type="button" data-pt="${k}" aria-pressed="${k === ptype}">${esc(l)}</button>`).join("")}</div></div>
+      <div id="plist">${pubList()}</div>`;
+  }
+  $("rProjects").innerHTML = R.progetti.length ? `<ul>${R.progetti.map(p => `<li><span class="when">${esc([p.periodo, p.programma].filter(Boolean).join(" · "))}</span>${p.url ? `<a href="${esc(p.url)}">${esc(L(p.titolo))}</a>` : esc(L(p.titolo))}<small>${esc(L(p.ruolo))}</small></li>`).join("")}</ul>` : empty(s.projSoon);
+  const C = [...R.convegni].sort((x,y) => y.inizio.localeCompare(x.inizio));
+  $("rTalks").innerHTML = C.length ? `<ul>${C.map(c => {
+    const ti = c.url ? `<a href="${esc(c.url)}">${esc(L(c.titolo))}</a>` : esc(L(c.titolo));
+    const up = parse(c.fine || c.inizio) >= today ? ` <span class="tag">${esc(s.upcoming)}</span>` : "";
+    return `<li><span class="when">${esc(range(c.inizio, c.fine))}${up}</span>${ti}${L(c.luogo) ? `<small>${esc(L(c.luogo))}</small>` : ""}</li>`;
+  }).join("")}</ul>` : empty(s.talksSoon);
+}
+
+$("rPubs").addEventListener("input", e => { if (e.target.id !== "pq") return; pq = e.target.value; $("plist").innerHTML = pubList(); });
+$("rPubs").addEventListener("click", e => {
+  const b = e.target.closest("[data-pt]"); if (!b) return;
+  ptype = b.dataset.pt;
+  document.querySelectorAll("[data-pt]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.pt === ptype)));
+  $("plist").innerHTML = pubList();
+});
+
+$("rTabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-r]"); if (!b) return;
+  rtab = b.dataset.r; renderRTabs();
+});
+
+/* ---------- Calendario generale ---------- */
+function renderCal(){
+  const s = t();
+  const wd = [...Array(7)].map((_,i) => new Date(2024, 0, 1 + i).toLocaleDateString(loc(), { weekday:"long" }));
+  $("calMonths").innerHTML = CAL_MESI.map(ym => {
+    const [y,m] = ym.split("-").map(Number);
+    const first = new Date(y, m-1, 1), days = new Date(y, m, 0).getDate();
+    const lead = (first.getDay() + 6) % 7, total = Math.ceil((lead + days) / 7) * 7;
+    let cells = wd.map((w,i) => `<div class="h${i > 4 ? " we" : ""}">${esc(w.charAt(0).toUpperCase() + w.slice(1))}</div>`).join("");
+    for (let i = 0; i < total; i++) {
+      const d = i - lead + 1, col = i % 7;
+      if (d < 1 || d > days) { cells += `<div class="c out"></div>`; continue; }
+      const key = `${ym}-${String(d).padStart(2,"0")}`;
+      const items = CAL_LEZIONI[key] || [];
+      cells += `<div class="c${col > 4 ? " we" : ""}"><div class="n">${String(d).padStart(2,"0")}</div>${items.map(x => `<span class="chip k-${esc(x.split(" ").pop())}">${esc(x)}</span>`).join("")}</div>`;
+    }
+    const title = first.toLocaleDateString(loc(), { month:"long", year:"numeric" });
+    return `<section class="cm"><h3>${esc(title.charAt(0).toUpperCase() + title.slice(1))}</h3><div class="cgw"><div class="cg">${cells}</div></div>
+      <p class="leg"><span>${esc(s.legend)}:</span>${CORSI.map(c => `<span><span class="chip k-${esc(c.sigla)}">${esc(c.sigla)}</span>${esc(L(c.nome))}</span>`).join("")}</p></section>`;
+  }).join("");
+}
+
+/* ---------- Navigazione tra Didattica e Ricerca ---------- */
+let view = "teach";
+function setBtn(){
+  const b = $("viewBtn");
+  b.textContent = view === "research" ? t().toTeach : t().toResearch;
+  b.setAttribute("href", view === "research" ? "#" : "#ricerca");
+}
+function route(scroll){
+  const h = location.hash.slice(1);
+  $("calview").hidden = true;
+  if (h === "ricerca") {
+    view = "research"; $("teach").hidden = true; $("research").hidden = false;
+    renderResearch(); window.scrollTo(0, 0);
+  } else if (h === "calendario") {
+    view = "cal"; $("teach").hidden = true; $("research").hidden = true; $("calview").hidden = false;
+    renderCal(); window.scrollTo(0, 0);
+  } else {
+    view = "teach"; $("research").hidden = true; $("teach").hidden = false;
+    go(h, scroll && !!h);
+  }
+  setBtn();
+}
+
+function renderAll(){ renderStatic(); renderTabs(); renderPanel(); if (view === "research") renderResearch(); if (view === "cal") renderCal(); setBtn(); }
+
+function go(id, scroll){
+  cur = CORSI.find(c => c.id === id) || CORSI[0];
+  renderTabs(); renderPanel();
+  if (scroll) panel.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+document.querySelector(".lang").addEventListener("click", e => {
+  const b = e.target.closest("[data-lang]"); if (!b) return;
+  lang = b.dataset.lang;
+  try { localStorage.setItem("lang", lang); } catch (err) {}
+  renderAll();
+});
+tabsEl.addEventListener("click", e => {
+  const b = e.target.closest(".cc"); if (!b) return;
+  tab = "avvisi"; q = "";
+  if (location.hash.slice(1) === b.dataset.id) go(b.dataset.id, true); else location.hash = b.dataset.id;
+});
+panel.addEventListener("click", e => {
+  const b = e.target.closest("[data-s]"); if (!b) return;
+  tab = b.dataset.s; renderPanel();
+});
+panel.addEventListener("input", e => {
+  if (e.target.id !== "q") return;
+  q = e.target.value;
+  const pos = e.target.selectionStart; renderPanel();
+  const i = document.getElementById("q"); i.focus(); i.setSelectionRange(pos, pos);
+});
+window.addEventListener("hashchange", () => route(true));
+renderStatic();
+route(false);
+}
+</script>
+</body>
+</html>
