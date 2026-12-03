@@ -181,6 +181,8 @@ td.nw{white-space:nowrap}
 .plist .pub{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .pub .py{color:var(--soft);font-variant-numeric:tabular-nums;padding-top:1px;display:grid;justify-items:start;align-content:start;gap:4px}
 .pub .lg{font-size:12px;font-weight:600;letter-spacing:.02em;border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:1.5}
+.pub .lg-it{background:light-dark(#e6f4ea,#1d3326);border-color:light-dark(#c4e3cd,#2d4d38);color:light-dark(#22543a,#b8e0c4)}
+.pub .lg-x{background:light-dark(#e3f1fb,#1b2d3d);border-color:light-dark(#bfdcf2,#2b445a);color:light-dark(#1f4e79,#b5d6f2)}
 .pub .pt{font-style:italic}
 .pnote{color:var(--soft);margin:-6px 0 14px}
 .more ul{list-style:none;margin:0;padding:0}
@@ -833,7 +835,7 @@ const empty = m => `<p class="empty">${esc(m)}</p>`;
 const item = p => {
   const ti = p.url ? `<a href="${esc(p.url)}">${esc(L(p.titolo))}</a>` : esc(L(p.titolo));
   const cit = [p.autori ? esc(p.autori) : "", `<span class="pt">${ti}</span>`, L(p.sede) ? esc(L(p.sede)) : ""].filter(Boolean).join(", ");
-  return `<li class="pub"><span class="py">${esc(p.anno)}${p.lingua ? `<span class="lg" title="${esc(p.lingua)}">${esc(p.lingua)}</span>` : ""}</span><span>${cit}</span></li>`;
+  return `<li class="pub"><span class="py">${esc(p.anno)}${p.lingua ? `<span class="lg ${p.lingua === "IT" ? "lg-it" : "lg-x"}" title="${esc(p.lingua)}">${esc(p.lingua)}</span>` : ""}</span><span>${cit}</span></li>`;
 };
 function pubList(){
   const s = t(), k = pq.trim().toLowerCase();
