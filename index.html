@@ -279,7 +279,7 @@ const CORSI = [
     livello: "",
     colore: "#1f3fbf",
     semestre: { it: "II semestre 2026/27 · marzo–maggio 2027", en: "Second semester 2026/27 · March–May 2027" },
-    cfu: "", ssd: "",
+    cfu: "8", ssd: "",
     orario: { it: "Mer 8–10 · Gio 12–14 · alcuni venerdì 8–10", en: "Wed 8–10 · Thu 12–14 · some Fridays 8–10" },
     aula: { it: "Aula 204", en: "Room 204" },
     piattaforma: { testo: "", url: "" },
@@ -771,7 +771,7 @@ function renderTabs(){
   tabsEl.innerHTML = CORSI.map(c =>
     `<button class="cc" role="tab" data-id="${esc(c.id)}" aria-selected="${c === cur}" style="--c:${esc(c.colore)}">
       <span class="lv">${esc([c.sigla, L(c.livello)].filter(Boolean).join(" · "))}</span><h3>${esc(L(c.nome))}</h3>
-      <span class="meta">${esc(L(c.semestre))}${c.cfu ? " · " + esc(c.cfu) + " CFU" : ""}</span>
+      <span class="meta">${esc(L(c.semestre))}${c.cfu ? " · " + esc(c.cfu) + " " + (lang === "en" ? "ECTS" : "CFU") : ""}</span>
       <span class="meta">${esc(L(c.orario))}${L(c.aula) ? " · " + esc(L(c.aula)) : ""}</span></button>`).join("");
 }
 
@@ -810,7 +810,7 @@ function body(c){
       <h3 style="margin-top:22px">${esc(s.goals)}</h3><p>${tbd(c.obiettivi, s.goalsSoon)}</p>${L(c.prerequisiti) ? `<h3 style="margin-top:22px">${esc(s.prereq)}</h3><p>${esc(L(c.prerequisiti))}</p>` : ""}${L(c.metodi) ? `<h3 style="margin-top:22px">${esc(s.methods)}</h3><p>${esc(L(c.metodi))}</p>` : ""}</div>
       <dl class="facts">
         <div><dt>${esc(s.semester)}</dt><dd>${tbd(c.semestre)}</dd></div>
-        <div><dt>${esc(s.credits)}</dt><dd>${c.cfu ? esc(c.cfu) + " CFU" + (c.ssd ? " · " + esc(c.ssd) : "") : tbd("")}</dd></div>
+        <div><dt>${esc(s.credits)}</dt><dd>${c.cfu ? esc(c.cfu) + " " + (lang === "en" ? "ECTS" : "CFU") + (c.ssd ? " · " + esc(c.ssd) : "") : tbd("")}</dd></div>
         <div><dt>${esc(s.schedule)}</dt><dd>${tbd(c.orario)}</dd></div>
         <div><dt>${esc(s.room)}</dt><dd>${tbd(c.aula)}</dd></div>
         <div><dt>${esc(s.platform)}</dt><dd>${c.piattaforma.url ? `<a href="${esc(c.piattaforma.url)}">${esc(L(c.piattaforma.testo) || c.piattaforma.url)}</a>` : tbd("")}</dd></div>
