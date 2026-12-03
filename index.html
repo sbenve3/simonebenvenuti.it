@@ -266,6 +266,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
    ============================================================ */
 const AGGIORNATO = "2026-12-03";
 const PUBBLICATO = { it: "Pubblicato il calendario delle lezioni (3 marzo – 27 maggio 2027).", en: "The lecture timetable is now available (3 March – 27 May 2027)." };
+const SITI_DOC = [
+  { titolo: { it: "Constitute Project – testi costituzionali di tutto il mondo", en: "Constitute Project – the world’s constitutions" }, tipo: { it: "Sito web", en: "Website" }, url: "https://www.constituteproject.org/" },
+  { titolo: { it: "Verfassungsblog – blog di diritto costituzionale comparato", en: "Verfassungsblog – on matters constitutional" }, tipo: { it: "Sito web", en: "Website" }, url: "https://verfassungsblog.de/" }
+];
 const CORSI = [
   {
     id: "ccldd",
@@ -313,7 +317,8 @@ const CORSI = [
     ],
     materiali: [
       { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
-      { gruppo: { it: "Letture", en: "Readings" }, voci: [] }
+      { gruppo: { it: "Letture", en: "Readings" }, voci: [] },
+      { gruppo: { it: "Siti di documentazione giuridica", en: "Legal documentation websites" }, voci: SITI_DOC }
     ],
     esame: "",
     appelli: [],
@@ -361,7 +366,8 @@ const CORSI = [
     ],
     materiali: [
       { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
-      { gruppo: { it: "Letture", en: "Readings" }, voci: [] }
+      { gruppo: { it: "Letture", en: "Readings" }, voci: [] },
+      { gruppo: { it: "Siti di documentazione giuridica", en: "Legal documentation websites" }, voci: [] }
     ],
     esame: "",
     appelli: [],
@@ -413,7 +419,8 @@ const CORSI = [
     ],
     materiali: [
       { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
-      { gruppo: { it: "Letture", en: "Readings" }, voci: [] }
+      { gruppo: { it: "Letture", en: "Readings" }, voci: [] },
+      { gruppo: { it: "Siti di documentazione giuridica", en: "Legal documentation websites" }, voci: [] }
     ],
     esame: "",
     appelli: [],
@@ -804,7 +811,7 @@ function body(c){
     const groups = c.materiali.map(g => {
       const v = g.voci.filter(x => !k || L(x.titolo).toLowerCase().includes(k));
       return `<div><h4>${esc(L(g.gruppo))}</h4>${v.length
-        ? `<ul>${v.map(x => `<li><a href="${esc(x.url)}"><span>${esc(L(x.titolo))}</span><span class="ty">${esc(x.tipo)}</span></a></li>`).join("")}</ul>`
+        ? `<ul>${v.map(x => `<li><a href="${esc(x.url)}"><span>${esc(L(x.titolo))}</span><span class="ty">${esc(L(x.tipo))}</span></a></li>`).join("")}</ul>`
         : `<p class="empty">${esc(k ? s.noRes : s.matSoon)}</p>`}</div>`;
     }).join("");
     return `<div class="find"><input id="q" type="search" placeholder="${esc(s.search)}" aria-label="${esc(s.search)}" value="${esc(q)}"></div><div class="mat">${groups}</div>`;
