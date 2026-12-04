@@ -137,6 +137,7 @@ html{scroll-padding-top:72px}
 .find input{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .mat{display:grid;gap:22px}
 .mat h4{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--soft)}
+.mat .gnote{margin:0 0 10px;font-size:14px;color:var(--soft);max-width:none}
 .mat ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .mat li a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-height:44px;text-decoration:none;color:var(--ink)}
 .mat li a:hover{border-color:var(--c)}
@@ -268,6 +269,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
    ============================================================ */
 const AGGIORNATO = "2026-12-03";
 const PUBBLICATO = { it: "Pubblicato il calendario delle lezioni (3 marzo – 27 maggio 2027).", en: "The lecture timetable is now available (3 March – 27 May 2027)." };
+const NOTA_LETTURE = {
+  it: "I testi segnalati sono disponibili presso la Biblioteca del Dipartimento, in formato cartaceo, oppure online attraverso la piattaforma per le risorse elettroniche [Discovery](https://discovery.sba.uniroma3.it/).",
+  en: "The texts listed are available in print at the Department Library, or online through the e-resources platform [Discovery](https://discovery.sba.uniroma3.it/)."
+};
 const SITI_DOC = [
   { titolo: { it: "Constitute Project – testi costituzionali di tutto il mondo", en: "Constitute Project – the world’s constitutions" }, tipo: { it: "Sito web", en: "Website" }, url: "https://www.constituteproject.org/" },
   { titolo: { it: "Historical constitutions from the world", en: "Historical constitutions from the world" }, tipo: { it: "Sito web", en: "Website" }, url: "https://www.crteducazione.org/elenco-nazioni/" },
@@ -321,7 +326,7 @@ const CORSI = [
       { data: "2027-05-27", ora: "12–14", tema: "" }
     ],
     materiali: [
-      { gruppo: { it: "Letture", en: "Readings" }, voci: [
+      { gruppo: { it: "Letture", en: "Readings" }, nota: NOTA_LETTURE, voci: [
         { titolo: "U. Mattei, Three Patterns of Law: Taxonomy and Change in the World’s Legal Systems, in American Journal of Comparative Law, 45 (1997), 1, pp. 5-44", tipo: { it: "Lezione 1", en: "Lecture 1" }, lezione: 1, url: "https://academic.oup.com/ajcl/article-abstract/45/1/5/2571915" },
         { titolo: "D. Grimm, Types of Constitutions, in M. Rosenfeld, A. Sajó (eds.), The Oxford Handbook of Comparative Constitutional Law, Oxford, Oxford University Press, 2012, pp. 98 ff.", tipo: { it: "Lezione 1", en: "Lecture 1" }, lezione: 1, url: "https://doi.org/10.1093/oxfordhb/9780199578610.013.0006" },
         { titolo: "R. Bellamy, Introduction: legal and political constitutionalism, in Id., Political Constitutionalism. A Republican Defence of the Constitutionality of Democracy, Cambridge, Cambridge University Press, 2007, pp. 1-12", tipo: { it: "Lezione 2", en: "Lecture 2" }, lezione: 2, url: "https://www.cambridge.org/core/books/abs/political-constitutionalism/introduction-legal-and-political-constitutionalism/54FF4055141B57CB348C25B734D5A076" },
@@ -382,7 +387,7 @@ const CORSI = [
       { data: "2027-05-27", ora: "8–10", tema: "" }
     ],
     materiali: [
-      { gruppo: { it: "Letture", en: "Readings" }, voci: [] },
+      { gruppo: { it: "Letture", en: "Readings" }, nota: NOTA_LETTURE, voci: [] },
       { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
       { gruppo: { it: "Siti di documentazione giuridica", en: "Legal documentation websites" }, voci: [] }
     ],
@@ -435,7 +440,7 @@ const CORSI = [
       { data: "2027-05-27", ora: "14–16", tema: "" }
     ],
     materiali: [
-      { gruppo: { it: "Letture", en: "Readings" }, voci: [] },
+      { gruppo: { it: "Letture", en: "Readings" }, nota: NOTA_LETTURE, voci: [] },
       { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
       { gruppo: { it: "Siti di documentazione giuridica", en: "Legal documentation websites" }, voci: [] }
     ],
@@ -826,7 +831,7 @@ function body(c){
     const k = q.trim().toLowerCase();
     const groups = c.materiali.map(g => {
       const v = g.voci.filter(x => !k || L(x.titolo).toLowerCase().includes(k));
-      return `<div><h4>${esc(L(g.gruppo))}</h4>${v.length
+      return `<div><h4>${esc(L(g.gruppo))}</h4>${g.nota ? `<p class="gnote">${linkify(L(g.nota))}</p>` : ""}${v.length
         ? `<ul>${v.map(x => `<li><a href="${esc(x.url)}"><span>${esc(L(x.titolo))}</span><span class="ty">${esc(L(x.tipo))}</span></a></li>`).join("")}</ul>`
         : `<p class="empty">${esc(k ? s.noRes : s.matSoon)}</p>`}</div>`;
     }).join("");
