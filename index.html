@@ -31,7 +31,9 @@ html{scroll-padding-top:72px}
 
 <style>
 .top{background:var(--blue);color:#fff}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px) auto;gap:24px;align-items:start}
+.top .disc{margin:6px 0 0;font-size:14px;line-height:1.5;opacity:.92;border-left:1px solid rgba(255,255,255,.45);padding-left:16px}
+.top .disc a{color:#fff;text-underline-offset:3px}
 .top h1{font-size:clamp(34px,5vw,52px)}
 .top .dept{margin:10px 0 0;font-size:17px;opacity:.92}
 .top .mail{margin:14px 0 0;font-size:16px}
@@ -42,7 +44,8 @@ html{scroll-padding-top:72px}
 .side{display:grid;justify-items:end;gap:12px}
 .rbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--hi);color:var(--hi-ink);font-weight:600;text-decoration:none;white-space:nowrap}
 .rbtn:hover{filter:brightness(1.05)}
-@media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.side{justify-items:start;grid-auto-flow:column;justify-content:start}}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr) auto}.top .disc{grid-column:1/-1;grid-row:2;max-width:560px}}
+@media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.top .disc{grid-row:auto}.side{justify-items:start;grid-auto-flow:column;justify-content:start}}
 </style>
 <header class="top band">
   <div class="wrap">
@@ -51,6 +54,7 @@ html{scroll-padding-top:72px}
       <p class="dept" data-t="dept">Dipartimento di Giurisprudenza, Università degli Studi Roma Tre</p>
       <p class="mail"><span data-t="email">Email</span>: <a href="mailto:simone.benvenuti@uniroma3.it">simone.benvenuti@uniroma3.it</a></p>
     </div>
+    <p class="disc" id="disc"></p>
     <div class="side">
       <div class="lang" role="group" aria-label="Lingua / Language">
         <button type="button" data-lang="it" aria-pressed="true" lang="it">IT</button>
@@ -269,6 +273,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
    ============================================================ */
 const AGGIORNATO = "2026-12-03";
 const PUBBLICATO = { it: "Pubblicato il calendario delle lezioni (3 marzo – 27 maggio 2027).", en: "The lecture timetable is now available (3 March – 27 May 2027)." };
+const AVVISO_SITO = {
+  it: "Questo è un sito personale che raccoglie informazioni utili per gli studenti. Per la pagina istituzionale ufficiale del prof. Benvenuti si veda il [sito dell’Università Roma Tre](https://giurisprudenza.uniroma3.it/persone/dGZIZDg4UVd5MFZhRmRSWmE5c1Y1a0lGNDVCSUVHa3F6eWNzR3c1QTJUMD0=/profilo/).",
+  en: "This is a personal website with useful information for students. For Professor Benvenuti’s official institutional page, see the [Roma Tre University website](https://giurisprudenza.uniroma3.it/en/persone/dGZIZDg4UVd5MFZhRmRSWmE5c1Y1a0lGNDVCSUVHa3F6eWNzR3c1QTJUMD0=/profilo/)."
+};
 const NOTA_LETTURE = {
   it: "I testi segnalati sono disponibili presso la Biblioteca del Dipartimento, in formato cartaceo, oppure online attraverso la piattaforma per le risorse elettroniche [Discovery](https://discovery.sba.uniroma3.it/).",
   en: "The texts listed are available in print at the Department Library, or online through the e-resources platform [Discovery](https://discovery.sba.uniroma3.it/)."
@@ -777,6 +785,7 @@ let cur = CORSI[0], tab = "avvisi", q = "";
 function renderStatic(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t()[el.dataset.t]; });
+  document.getElementById("disc").innerHTML = linkify(L(AVVISO_SITO));
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.getElementById("courseTabs").setAttribute("aria-label", t().coursesAria);
   document.getElementById("upd").textContent = t().updated + ": " + fmt(AGGIORNATO, { day:"numeric", month:"long", year:"numeric" });
