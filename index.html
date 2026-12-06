@@ -413,16 +413,16 @@ const CORSI = [
       { data: "2027-04-29", ora: "8–10", tema: "I sistemi giuridici dell’Europa orientale", pp: "185-206" },
       { data: "2027-05-05", ora: "14–16", tema: "La tradizione giuridica dei Paesi nordici", pp: "477-505" },
       { data: "2027-05-06", ora: "8–10", tema: "Gli incontri della tradizione giuridica occidentale: l’America Latina, dalla colonizzazione alla decolonizzazione", pp: "517-518, 519-534" },
-      { data: "2027-05-12", ora: "14–16", tema: "L’incontro con l’Estremo Oriente I: la Cina", pp: "535-567" },
-      { data: "2027-05-13", ora: "8–10", tema: "L’incontro con l’Estremo Oriente II: il Giappone", pp: "535-567" },
-      { data: "2027-05-19", ora: "14–16", tema: "L’incontro con l’Islam", pp: "568-587" },
-      { data: "2027-05-20", ora: "8–10", tema: "L’incontro con l’India: dall’Impero britannico all’indipendenza", pp: "588-597" },
-      { data: "2027-05-26", ora: "14–16", tema: "Ripasso del programma in vista dell’esonero" },
-      { data: "2027-05-27", ora: "8–10", tema: "Esonero" }
+      { data: "2027-05-12", ora: "14–16", tema: "L’incontro con l’Estremo Oriente: Cina e Giappone", pp: "535-567" },
+      { data: "2027-05-13", ora: "8–10", tema: "L’incontro con l’Islam e con l’India (dall’Impero britannico all’indipendenza) · Ripasso del programma in vista dell’esonero", pp: "568-587, 588-597" },
+      { data: "2027-05-19", ora: "14–16", tema: "Esonero" },
+      { data: "2027-05-20", ora: "8–10", tema: "Diritto e nuove tecnologie I: le dimensioni del rapporto tra diritto e nuove tecnologie; il costituzionalismo digitale" },
+      { data: "2027-05-26", ora: "14–16", tema: "Diritto e nuove tecnologie II: la regolamentazione dell’intelligenza artificiale" },
+      { data: "2027-05-27", ora: "8–10", tema: "Diritto e nuove tecnologie III: elezioni e tecnologie digitali" }
     ],
     materiali: [
       { gruppo: { it: "Letture", en: "Readings" }, nota: NOTA_LETTURE, voci: [
-        { titolo: "U. Mattei, Three Patterns of Law: Taxonomy and Change in the World’s Legal Systems, in American Journal of Comparative Law, 45 (1997), 1, pp. 5-44", tipo: { it: "Lezione 3", en: "Lecture 3" }, lezione: 3, url: "https://academic.oup.com/ajcl/article-abstract/45/1/5/2571915" },
+        { titolo: "U. Mattei, Verso una tripartizione non eurocentrica dei sistemi giuridici, in Scintillae iuris. Studi in memoria di Gino Gorla, vol. I, Milano, Giuffrè, 1994, pp. 775 ss.", tipo: { it: "Lezione 3", en: "Lecture 3" }, lezione: 3, url: "https://discovery.sba.uniroma3.it/" },
         { titolo: "Manuale, Appendice II.1", tipo: { it: "Lezione 5", en: "Lecture 5" }, lezione: 5, url: "" },
         { titolo: "Manuale, Appendice II.3", tipo: { it: "Lezione 6", en: "Lecture 6" }, lezione: 6, url: "" },
         { titolo: "Manuale, Appendice II.6 (caso tedesco)", tipo: { it: "Lezione 6", en: "Lecture 6" }, lezione: 6, url: "" },
@@ -438,15 +438,15 @@ const CORSI = [
         { titolo: "Manuale, Appendice III.31", tipo: { it: "Lezione 15", en: "Lecture 15" }, lezione: 15, url: "" },
         { titolo: "Manuale, Appendice II.13 (Tribunale costituzionale polacco, sentenza dell’11 maggio 2005)", tipo: { it: "Lezione 16", en: "Lecture 16" }, lezione: 16, url: "" },
         { titolo: "Manuale, Appendice V.5 (Preambolo della Costituzione della Repubblica Popolare Cinese del 1982)", tipo: { it: "Lezione 19", en: "Lecture 19" }, lezione: 19, url: "" },
-        { titolo: "Manuale, Appendice V.7 (Costituzione del Giappone del 1947)", tipo: { it: "Lezione 20", en: "Lecture 20" }, lezione: 20, url: "" },
-        { titolo: "Manuale, Appendice V.14 (The Constitution of India)", tipo: { it: "Lezione 22", en: "Lecture 22" }, lezione: 22, url: "" }
+        { titolo: "Manuale, Appendice V.7 (Costituzione del Giappone del 1947)", tipo: { it: "Lezione 19", en: "Lecture 19" }, lezione: 19, url: "" },
+        { titolo: "Manuale, Appendice V.14 (The Constitution of India)", tipo: { it: "Lezione 20", en: "Lecture 20" }, lezione: 20, url: "" }
       ] },
       { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
       { gruppo: { it: "Siti di documentazione giuridica", en: "Legal documentation websites" }, voci: [] }
     ],
     esame: "",
     appelli: [],
-    testi: []
+    testi: [ { it: "Manuale: V. Varano, V. Barsotti, [La tradizione giuridica occidentale](https://www.giappichelli.it/la-tradizione-giuridica-occidentale-9791221106381), 8ª ed., Torino, G. Giappichelli Editore, 2024 (collana Strumenti di diritto comparato)", en: "Textbook: V. Varano, V. Barsotti, [La tradizione giuridica occidentale](https://www.giappichelli.it/la-tradizione-giuridica-occidentale-9791221106381), 8th ed., Turin, G. Giappichelli Editore, 2024 (series Strumenti di diritto comparato)" } ]
   },
   {
     id: "els",
@@ -892,7 +892,7 @@ function body(c){
     return `<div class="find"><input id="q" type="search" placeholder="${esc(s.search)}" aria-label="${esc(s.search)}" value="${esc(q)}"></div><div class="mat">${groups}</div>`;
   }
   return `<div class="grid2"><div><h3>${esc(s.exam)}</h3><p>${tbd(c.esame, s.examSoon)}</p>${(c.domande || []).length ? `<h3 style="margin-top:22px">${esc(s.sampleQ)}</h3><ol class="qs">${c.domande.map(d => `<li>${esc(L(d))}</li>`).join("")}</ol>` : ""}
-      <h3 style="margin-top:22px">${esc(s.books)}</h3>${c.testi.length ? `<ul>${c.testi.map(x => `<li>${esc(L(x))}</li>`).join("")}</ul>` : `<p class="empty">${esc(s.booksSoon)}</p>`}</div>
+      <h3 style="margin-top:22px">${esc(s.books)}</h3>${c.testi.length ? `<ul>${c.testi.map(x => `<li>${linkify(L(x))}</li>`).join("")}</ul>` : `<p class="empty">${esc(s.booksSoon)}</p>`}</div>
       <div><h3>${esc(s.sessions)}</h3>${c.appelli.length ? `<table class="stack"><thead><tr>${s.th.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>
       ${c.appelli.map(a => `<tr><td class="nw">${esc(fmt(a.data,{day:"numeric",month:"long",year:"numeric"}))}</td><td class="nw">${esc(a.ora)}</td><td>${esc(L(a.aula))}</td><td>${esc(L(a.note))}</td></tr>`).join("")}
       </tbody></table>` : `<p class="empty">${esc(s.sessSoon)}</p>`}</div></div>`;
