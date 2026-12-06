@@ -441,6 +441,15 @@ const CORSI = [
         { titolo: "Manuale, Appendice V.7 (Costituzione del Giappone del 1947)", tipo: { it: "Lezione 19", en: "Lecture 19" }, lezione: 19, url: "" },
         { titolo: "Manuale, Appendice V.14 (The Constitution of India)", tipo: { it: "Lezione 20", en: "Lecture 20" }, lezione: 20, url: "" }
       ] },
+      { gruppo: { it: "Letture consigliate", en: "Suggested readings" }, voci: [
+        { titolo: "A. Simoncini, L’algoritmo incostituzionale: intelligenza artificiale e il futuro delle libertà, in BioLaw Journal – Rivista di BioDiritto, n. 1/2019, pp. 63-89", tipo: { it: "Lezione 21", en: "Lecture 21" }, lezione: 21, consigliata: true, url: "https://teseo.unitn.it/biolaw/article/view/1353" },
+        { titolo: "G.E. Vigevani, Potere politico e mezzi di comunicazione, in Rivista AIC, n. 2/2025, pp. 237 ss. (par. 4: I media digitali e i rischi di un potere privato asservito a derive censorie)", tipo: { it: "Lezione 21", en: "Lecture 21" }, lezione: 21, consigliata: true, url: "https://boa.unimib.it/retrieve/ef363bf5-9e35-4f24-acdf-f8d6da6eff5f/Vigevani-2025-Rivista%20AIC-VoR.pdf" },
+        { titolo: "A. Iannuzzi, L’AI Act nell’ecosistema normativo europeo in tema di digitale tra continuità e discontinuità, in BioLaw Journal – Rivista di BioDiritto, n. 3/2025, pp. 249-256", tipo: { it: "Lezione 22", en: "Lecture 22" }, lezione: 22, consigliata: true, url: "https://teseo.unitn.it/biolaw/article/download/3732/4055/11002" },
+        { titolo: "A. Simoncini, AI Act e digital constitutionalism, in BioLaw Journal – Rivista di BioDiritto, n. 3/2025, pp. 237-240", tipo: { it: "Lezione 22", en: "Lecture 22" }, lezione: 22, consigliata: true, url: "https://teseo.unitn.it/biolaw/article/download/3729/4052/10995" },
+        { titolo: "O. Pollicino, P. Dunn, Disinformazione e intelligenza artificiale nell’anno delle global elections: rischi (ed opportunità), in federalismi.it, n. 12/2024, editoriale del 29 maggio 2024", tipo: { it: "Lezione 23", en: "Lecture 23" }, lezione: 23, consigliata: true, url: "https://iris.unibocconi.it/retrieve/175512c1-7e5e-4283-822a-fd680cbe4f74/EDITORIALE_03062024220706.pdf" },
+        { titolo: "G. Colocrese, Il dialogo tra la Corte costituzionale della Romania e la Commissione europea nel contrasto alla disinformazione elettorale online, in Nuovi Autoritarismi e Democrazie: Diritto, Istituzioni e Società, n. 1/2025, pp. 186-202", tipo: { it: "Lezione 23", en: "Lecture 23" }, lezione: 23, consigliata: true, url: "https://www.doi.org/10.54103/2612-6672/29003" },
+        { titolo: "Corte costituzionale della Romania, decisione n. 32 del 6 dicembre 2024 sull’annullamento del procedimento per l’elezione del Presidente della Romania nell’anno 2024 (traduzione italiana a cura di Nomos)", tipo: { it: "Lezione 23", en: "Lecture 23" }, lezione: 23, consigliata: true, url: "https://nomos-leattualitaneldiritto.it/wp-content/uploads/2025/02/Decisione-n.-322024.pdf" }
+      ] },
       { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
       { gruppo: { it: "Siti di documentazione giuridica", en: "Legal documentation websites" }, voci: [] }
     ],
@@ -767,7 +776,7 @@ const T = {
     semester: "Semestre", credits: "Crediti", schedule: "Orario", room: "Aula", platform: "Piattaforma",
     tbd: "Da definire", descSoon: "Descrizione in arrivo.", goalsSoon: "Obiettivi in arrivo.", calSoon: "Calendario in arrivo.",
     lessons: "lezioni", hours: "ore", range: (a,b) => `dal ${a} al ${b}`, gap: (a,b) => `Nessuna lezione dal ${a} al ${b}`,
-    next: "Prossima", lesson: "Lezione", reading: "Lettura", manual: "Manuale", at: "ore ",
+    next: "Prossima", lesson: "Lezione", reading: "Lettura", suggested: "Lettura consigliata", manual: "Manuale", at: "ore ",
     search: "Cerca tra i materiali…", noRes: "Nessun risultato in questa sezione.", matSoon: "Materiale in arrivo.",
     exam: "Modalità d'esame", sampleQ: "Esempi di domande", examSoon: "Informazioni in arrivo.", books: "Testi consigliati", booksSoon: "Bibliografia in arrivo.",
     sessions: "Prossimi appelli", sessSoon: "Date degli appelli in arrivo.", th: ["Data","Ora","Aula","Note"], updated: "Ultimo aggiornamento",
@@ -783,7 +792,7 @@ const T = {
     semester: "Semester", credits: "Credits", schedule: "Schedule", room: "Room", platform: "Platform",
     tbd: "To be confirmed", descSoon: "Description coming soon.", goalsSoon: "Learning outcomes coming soon.", calSoon: "Timetable coming soon.",
     lessons: "lectures", hours: "hours", range: (a,b) => `from ${a} to ${b}`, gap: (a,b) => `No lectures from ${a} to ${b}`,
-    next: "Next", lesson: "Lecture", reading: "Reading", manual: "Textbook", at: "",
+    next: "Next", lesson: "Lecture", reading: "Reading", suggested: "Suggested reading", manual: "Textbook", at: "",
     search: "Search materials…", noRes: "No results in this section.", matSoon: "Materials coming soon.",
     exam: "Assessment", sampleQ: "Sample questions", examSoon: "Details coming soon.", books: "Reading list", booksSoon: "Reading list coming soon.",
     sessions: "Upcoming exam sessions", sessSoon: "Exam dates coming soon.", th: ["Date","Time","Room","Notes"], updated: "Last updated",
@@ -860,7 +869,7 @@ function calendario(c){
     if (m !== mese) { mese = m; html += `<li class="mh">${esc(m)}</li>`; }
     const cls = i === nextI ? "next" : d < today ? "past" : "";
     html += `<li class="${cls}"><span class="d">${esc(fmt(l.data))}<small>${esc(d.toLocaleDateString(loc(),{weekday:"long"}))}</small></span>
-      <span><span class="ora">${esc(t().at + l.ora)}</span>${i === nextI ? `<span class="tag">${esc(t().next)}</span>` : ""}<span class="n">${esc(t().lesson)} ${i+1}</span>${L(l.tema) ? `<span class="tema">${esc(L(l.tema))}</span>` : ""}${l.pp ? `<span class="lett">${esc(t().manual)}: pp. ${esc(l.pp)}</span>` : ""}${c.materiali.flatMap(g => g.voci).filter(v => v.lezione === i + 1).map(v => `<span class="lett">${esc(t().reading)}: ${v.url ? `<a href="${esc(v.url)}">${esc(L(v.titolo))}</a>` : esc(L(v.titolo))}</span>`).join("")}</span></li>`;
+      <span><span class="ora">${esc(t().at + l.ora)}</span>${i === nextI ? `<span class="tag">${esc(t().next)}</span>` : ""}<span class="n">${esc(t().lesson)} ${i+1}</span>${L(l.tema) ? `<span class="tema">${esc(L(l.tema))}</span>` : ""}${l.pp ? `<span class="lett">${esc(t().manual)}: pp. ${esc(l.pp)}</span>` : ""}${c.materiali.flatMap(g => g.voci).filter(v => v.lezione === i + 1).map(v => `<span class="lett">${esc(v.consigliata ? t().suggested : t().reading)}: ${v.url ? `<a href="${esc(v.url)}">${esc(L(v.titolo))}</a>` : esc(L(v.titolo))}</span>`).join("")}</span></li>`;
   });
   const last = parse(X.at(-1).data);
   return `<p class="sum"><b>${X.length}</b> ${esc(t().lessons)} · <b>${ore}</b> ${esc(t().hours)} · ${esc(t().range(dlong(parse(X[0].data)), dlong(last)))} ${last.getFullYear()}${L(c.aula) ? " · " + esc(L(c.aula)) : ""}</p><ul class="sched cal">${html}</ul>`;
