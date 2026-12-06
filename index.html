@@ -143,7 +143,7 @@ html{scroll-padding-top:72px}
 .mat h4{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--soft)}
 .mat .gnote{margin:0 0 10px;font-size:14px;color:var(--soft);max-width:none}
 .mat ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.mat li a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-height:44px;text-decoration:none;color:var(--ink)}
+.mat li a,.mat li .nl{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-height:44px;text-decoration:none;color:var(--ink)}
 .mat li a:hover{border-color:var(--c)}
 .mat .ty{flex:none;font-size:13px;color:var(--soft)}
 table{border-collapse:collapse;width:100%}
@@ -395,33 +395,52 @@ const CORSI = [
     obiettivi: "",
     avvisi: [ { data: "2026-12-03", testo: PUBBLICATO, nuovo: true } ],
     lezioni: [
-      { data: "2027-03-03", ora: "14–16", tema: "" },
-      { data: "2027-03-04", ora: "8–10", tema: "" },
-      { data: "2027-03-10", ora: "14–16", tema: "" },
-      { data: "2027-03-11", ora: "8–10", tema: "" },
-      { data: "2027-03-17", ora: "14–16", tema: "" },
-      { data: "2027-03-18", ora: "8–10", tema: "" },
-      { data: "2027-03-24", ora: "14–16", tema: "" },
-      { data: "2027-03-25", ora: "8–10", tema: "" },
-      { data: "2027-03-31", ora: "14–16", tema: "" },
-      { data: "2027-04-01", ora: "8–10", tema: "" },
-      { data: "2027-04-07", ora: "14–16", tema: "" },
-      { data: "2027-04-08", ora: "8–10", tema: "" },
-      { data: "2027-04-21", ora: "14–16", tema: "" },
-      { data: "2027-04-22", ora: "8–10", tema: "" },
-      { data: "2027-04-28", ora: "14–16", tema: "" },
-      { data: "2027-04-29", ora: "8–10", tema: "" },
-      { data: "2027-05-05", ora: "14–16", tema: "" },
-      { data: "2027-05-06", ora: "8–10", tema: "" },
-      { data: "2027-05-12", ora: "14–16", tema: "" },
-      { data: "2027-05-13", ora: "8–10", tema: "" },
-      { data: "2027-05-19", ora: "14–16", tema: "" },
-      { data: "2027-05-20", ora: "8–10", tema: "" },
-      { data: "2027-05-26", ora: "14–16", tema: "" },
-      { data: "2027-05-27", ora: "8–10", tema: "" }
+      { data: "2027-03-03", ora: "14–16", tema: "Lezione introduttiva: che cos’è il diritto comparato, a cosa serve, come si fa", pp: "1-48" },
+      { data: "2027-03-04", ora: "8–10", tema: "Comparazione giuridica e classificazioni", pp: "1-48" },
+      { data: "2027-03-10", ora: "14–16", tema: "La tradizione giuridica occidentale: civil law e common law – concetti di base e origini del civil law (le università, lo studio del diritto romano e la sua ricezione)", pp: "105-121" },
+      { data: "2027-03-11", ora: "8–10", tema: "Le origini del common law: l’affermazione delle corti regie; common law ed equity; Inghilterra e Regno Unito", pp: "236-276" },
+      { data: "2027-03-17", ora: "14–16", tema: "Civil law: il fenomeno della codificazione in Europa continentale", pp: "118-121, 122-160" },
+      { data: "2027-03-18", ora: "8–10", tema: "Civil law: codificazione ed evoluzione giurisprudenziale – i casi francese, tedesco e italiano", pp: "128-132, 145-148, 158-160" },
+      { data: "2027-03-24", ora: "14–16", tema: "Civil law: le fonti del diritto", pp: "160-184" },
+      { data: "2027-03-25", ora: "8–10", tema: "Inghilterra: l’amministrazione della giustizia I – le riforme della giustizia", pp: "277-283" },
+      { data: "2027-03-31", ora: "14–16", tema: "Inghilterra: l’amministrazione della giustizia II – l’organizzazione della giustizia e il processo", pp: "283-297" },
+      { data: "2027-04-01", ora: "8–10", tema: "Inghilterra: le fonti del diritto I – gerarchia delle fonti e nozione di costituzione; la regola dello stare decisis; l’interpretazione della legge; consuetudine e dottrina", pp: "298-318" },
+      { data: "2027-04-07", ora: "14–16", tema: "Inghilterra: le fonti del diritto II – focus Brexit: i casi Miller I e Miller II" },
+      { data: "2027-04-08", ora: "8–10", tema: "Stati Uniti: tra ricezione del common law e innovazione I – il periodo coloniale; Bill of Rights, constitutional review, forma di governo e federalismo", pp: "319-345" },
+      { data: "2027-04-21", ora: "14–16", tema: "Stati Uniti: tra ricezione del common law e innovazione II – fonti del diritto e formanti; la specificità dello stare decisis nel contesto americano", pp: "345-357" },
+      { data: "2027-04-22", ora: "8–10", tema: "Stati Uniti: la nascita del constitutional review of legislation – l’art. III della Costituzione, Marbury v. Madison; sistema diffuso e sistema accentrato", pp: "332, 340-342, 198-200" },
+      { data: "2027-04-28", ora: "14–16", tema: "Stati Uniti: l’evoluzione della Costituzione tra federalismo e diritti", pp: "328-331" },
+      { data: "2027-04-29", ora: "8–10", tema: "I sistemi giuridici dell’Europa orientale", pp: "185-206" },
+      { data: "2027-05-05", ora: "14–16", tema: "La tradizione giuridica dei Paesi nordici", pp: "477-505" },
+      { data: "2027-05-06", ora: "8–10", tema: "Gli incontri della tradizione giuridica occidentale: l’America Latina, dalla colonizzazione alla decolonizzazione", pp: "517-518, 519-534" },
+      { data: "2027-05-12", ora: "14–16", tema: "L’incontro con l’Estremo Oriente I: la Cina", pp: "535-567" },
+      { data: "2027-05-13", ora: "8–10", tema: "L’incontro con l’Estremo Oriente II: il Giappone", pp: "535-567" },
+      { data: "2027-05-19", ora: "14–16", tema: "L’incontro con l’Islam", pp: "568-587" },
+      { data: "2027-05-20", ora: "8–10", tema: "L’incontro con l’India: dall’Impero britannico all’indipendenza", pp: "588-597" },
+      { data: "2027-05-26", ora: "14–16", tema: "Ripasso del programma in vista dell’esonero" },
+      { data: "2027-05-27", ora: "8–10", tema: "Esonero" }
     ],
     materiali: [
-      { gruppo: { it: "Letture", en: "Readings" }, nota: NOTA_LETTURE, voci: [] },
+      { gruppo: { it: "Letture", en: "Readings" }, nota: NOTA_LETTURE, voci: [
+        { titolo: "U. Mattei, Three Patterns of Law: Taxonomy and Change in the World’s Legal Systems, in American Journal of Comparative Law, 45 (1997), 1, pp. 5-44", tipo: { it: "Lezione 3", en: "Lecture 3" }, lezione: 3, url: "https://academic.oup.com/ajcl/article-abstract/45/1/5/2571915" },
+        { titolo: "Manuale, Appendice II.1", tipo: { it: "Lezione 5", en: "Lecture 5" }, lezione: 5, url: "" },
+        { titolo: "Manuale, Appendice II.3", tipo: { it: "Lezione 6", en: "Lecture 6" }, lezione: 6, url: "" },
+        { titolo: "Manuale, Appendice II.6 (caso tedesco)", tipo: { it: "Lezione 6", en: "Lecture 6" }, lezione: 6, url: "" },
+        { titolo: "Manuale, Appendice II.9 (caso italiano)", tipo: { it: "Lezione 6", en: "Lecture 6" }, lezione: 6, url: "" },
+        { titolo: "Manuale, Appendice III.11", tipo: { it: "Lezione 8", en: "Lecture 8" }, lezione: 8, url: "" },
+        { titolo: "Manuale, Appendice III.10", tipo: { it: "Lezione 9", en: "Lecture 9" }, lezione: 9, url: "" },
+        { titolo: "Manuale, Appendice III.16", tipo: { it: "Lezione 9", en: "Lecture 9" }, lezione: 9, url: "" },
+        { titolo: "Manuale, Appendice III.19 (Miller I)", tipo: { it: "Lezione 11", en: "Lecture 11" }, lezione: 11, url: "" },
+        { titolo: "Manuale, Appendice III.20 (Miller II)", tipo: { it: "Lezione 11", en: "Lecture 11" }, lezione: 11, url: "" },
+        { titolo: "Manuale, Appendice III.28", tipo: { it: "Lezione 12", en: "Lecture 12" }, lezione: 12, url: "" },
+        { titolo: "Manuale, Appendice III.29", tipo: { it: "Lezione 14", en: "Lecture 14" }, lezione: 14, url: "" },
+        { titolo: "Manuale, Appendice III.37 (Marbury v. Madison, 1803)", tipo: { it: "Lezione 14", en: "Lecture 14" }, lezione: 14, url: "" },
+        { titolo: "Manuale, Appendice III.31", tipo: { it: "Lezione 15", en: "Lecture 15" }, lezione: 15, url: "" },
+        { titolo: "Manuale, Appendice II.13 (Tribunale costituzionale polacco, sentenza dell’11 maggio 2005)", tipo: { it: "Lezione 16", en: "Lecture 16" }, lezione: 16, url: "" },
+        { titolo: "Manuale, Appendice V.5 (Preambolo della Costituzione della Repubblica Popolare Cinese del 1982)", tipo: { it: "Lezione 19", en: "Lecture 19" }, lezione: 19, url: "" },
+        { titolo: "Manuale, Appendice V.7 (Costituzione del Giappone del 1947)", tipo: { it: "Lezione 20", en: "Lecture 20" }, lezione: 20, url: "" },
+        { titolo: "Manuale, Appendice V.14 (The Constitution of India)", tipo: { it: "Lezione 22", en: "Lecture 22" }, lezione: 22, url: "" }
+      ] },
       { gruppo: { it: "Slide delle lezioni", en: "Lecture slides" }, voci: [] },
       { gruppo: { it: "Siti di documentazione giuridica", en: "Legal documentation websites" }, voci: [] }
     ],
@@ -748,7 +767,7 @@ const T = {
     semester: "Semestre", credits: "Crediti", schedule: "Orario", room: "Aula", platform: "Piattaforma",
     tbd: "Da definire", descSoon: "Descrizione in arrivo.", goalsSoon: "Obiettivi in arrivo.", calSoon: "Calendario in arrivo.",
     lessons: "lezioni", hours: "ore", range: (a,b) => `dal ${a} al ${b}`, gap: (a,b) => `Nessuna lezione dal ${a} al ${b}`,
-    next: "Prossima", lesson: "Lezione", reading: "Lettura", at: "ore ",
+    next: "Prossima", lesson: "Lezione", reading: "Lettura", manual: "Manuale", at: "ore ",
     search: "Cerca tra i materiali…", noRes: "Nessun risultato in questa sezione.", matSoon: "Materiale in arrivo.",
     exam: "Modalità d'esame", sampleQ: "Esempi di domande", examSoon: "Informazioni in arrivo.", books: "Testi consigliati", booksSoon: "Bibliografia in arrivo.",
     sessions: "Prossimi appelli", sessSoon: "Date degli appelli in arrivo.", th: ["Data","Ora","Aula","Note"], updated: "Ultimo aggiornamento",
@@ -764,7 +783,7 @@ const T = {
     semester: "Semester", credits: "Credits", schedule: "Schedule", room: "Room", platform: "Platform",
     tbd: "To be confirmed", descSoon: "Description coming soon.", goalsSoon: "Learning outcomes coming soon.", calSoon: "Timetable coming soon.",
     lessons: "lectures", hours: "hours", range: (a,b) => `from ${a} to ${b}`, gap: (a,b) => `No lectures from ${a} to ${b}`,
-    next: "Next", lesson: "Lecture", reading: "Reading", at: "",
+    next: "Next", lesson: "Lecture", reading: "Reading", manual: "Textbook", at: "",
     search: "Search materials…", noRes: "No results in this section.", matSoon: "Materials coming soon.",
     exam: "Assessment", sampleQ: "Sample questions", examSoon: "Details coming soon.", books: "Reading list", booksSoon: "Reading list coming soon.",
     sessions: "Upcoming exam sessions", sessSoon: "Exam dates coming soon.", th: ["Date","Time","Room","Notes"], updated: "Last updated",
@@ -841,7 +860,7 @@ function calendario(c){
     if (m !== mese) { mese = m; html += `<li class="mh">${esc(m)}</li>`; }
     const cls = i === nextI ? "next" : d < today ? "past" : "";
     html += `<li class="${cls}"><span class="d">${esc(fmt(l.data))}<small>${esc(d.toLocaleDateString(loc(),{weekday:"long"}))}</small></span>
-      <span><span class="ora">${esc(t().at + l.ora)}</span>${i === nextI ? `<span class="tag">${esc(t().next)}</span>` : ""}<span class="n">${esc(t().lesson)} ${i+1}</span>${L(l.tema) ? `<span class="tema">${esc(L(l.tema))}</span>` : ""}${c.materiali.flatMap(g => g.voci).filter(v => v.lezione === i + 1).map(v => `<span class="lett">${esc(t().reading)}: <a href="${esc(v.url)}">${esc(L(v.titolo))}</a></span>`).join("")}</span></li>`;
+      <span><span class="ora">${esc(t().at + l.ora)}</span>${i === nextI ? `<span class="tag">${esc(t().next)}</span>` : ""}<span class="n">${esc(t().lesson)} ${i+1}</span>${L(l.tema) ? `<span class="tema">${esc(L(l.tema))}</span>` : ""}${l.pp ? `<span class="lett">${esc(t().manual)}: pp. ${esc(l.pp)}</span>` : ""}${c.materiali.flatMap(g => g.voci).filter(v => v.lezione === i + 1).map(v => `<span class="lett">${esc(t().reading)}: ${v.url ? `<a href="${esc(v.url)}">${esc(L(v.titolo))}</a>` : esc(L(v.titolo))}</span>`).join("")}</span></li>`;
   });
   const last = parse(X.at(-1).data);
   return `<p class="sum"><b>${X.length}</b> ${esc(t().lessons)} · <b>${ore}</b> ${esc(t().hours)} · ${esc(t().range(dlong(parse(X[0].data)), dlong(last)))} ${last.getFullYear()}${L(c.aula) ? " · " + esc(L(c.aula)) : ""}</p><ul class="sched cal">${html}</ul>`;
@@ -867,7 +886,7 @@ function body(c){
     const groups = c.materiali.map(g => {
       const v = g.voci.filter(x => !k || L(x.titolo).toLowerCase().includes(k));
       return `<div><h4>${esc(L(g.gruppo))}</h4>${g.nota ? `<p class="gnote">${linkify(L(g.nota))}</p>` : ""}${v.length
-        ? `<ul>${v.map(x => `<li><a href="${esc(x.url)}"><span>${esc(L(x.titolo))}</span><span class="ty">${esc(L(x.tipo))}</span></a></li>`).join("")}</ul>`
+        ? `<ul>${v.map(x => `<li>${x.url ? `<a href="${esc(x.url)}">` : `<div class="nl">`}<span>${esc(L(x.titolo))}</span><span class="ty">${esc(L(x.tipo))}</span>${x.url ? "</a>" : "</div>"}</li>`).join("")}</ul>`
         : `<p class="empty">${esc(k ? s.noRes : s.matSoon)}</p>`}</div>`;
     }).join("");
     return `<div class="find"><input id="q" type="search" placeholder="${esc(s.search)}" aria-label="${esc(s.search)}" value="${esc(q)}"></div><div class="mat">${groups}</div>`;
