@@ -1033,6 +1033,7 @@ function setBtn(){
   const b = $("viewBtn");
   b.textContent = view === "research" ? t().toTeach : t().toResearch;
   b.setAttribute("href", view === "research" ? "#" : "#ricerca");
+  $("ric").hidden = view === "research";
 }
 function route(scroll){
   const h = location.hash.slice(1);
