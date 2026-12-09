@@ -75,6 +75,7 @@ html{scroll-padding-top:72px}
 .news li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px}
 .news time{white-space:nowrap;color:var(--soft);font-size:14px;padding-top:2px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--hi);color:var(--hi-ink);margin-inline-end:6px}
+.tag.onl{background:#dbeafe;color:#1e3a8a}
 .news a.c{font-weight:500}
 @media(max-width:600px){.news .wrap{grid-template-columns:minmax(0,1fr)}.news li{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
@@ -478,7 +479,7 @@ const CORSI = [
     colore: "#0e7490",
     semestre: { it: "II semestre 2026/27 · marzo–maggio 2027", en: "Second semester 2026/27 · March–May 2027" },
     cfu: "", ssd: "",
-    orario: { it: "Mer 10–12 · Gio 14–16 · alcuni lunedì 10–12", en: "Wed 10–12 · Thu 14–16 · some Mondays 10–12" },
+    orario: { it: "Mer 10–12 · Gio 14–16 · alcuni lunedì 10–12 (online)", en: "Wed 10–12 · Thu 14–16 · some Mondays 10–12 (online)" },
     aula: { it: "Aula 278", en: "Room 278" },
     piattaforma: { testo: "", url: "" },
     descrizione: "",
@@ -487,27 +488,27 @@ const CORSI = [
     lezioni: [
       { data: "2027-03-03", ora: "10–12", tema: "Introductory lecture" },
       { data: "2027-03-04", ora: "14–16", tema: "Methodological issues I" },
-      { data: "2027-03-08", ora: "10–12", tema: "Methodological issues II" },
+      { data: "2027-03-08", ora: "10–12", tema: "Methodological issues II", online: true },
       { data: "2027-03-10", ora: "10–12", tema: "The Russian legal system I: the Russian legal tradition" },
       { data: "2027-03-11", ora: "14–16", tema: "The Russian legal system II: the Soviet legacy" },
-      { data: "2027-03-15", ora: "10–12", tema: "The Russian legal system III: Russia’s contemporary legal system" },
-      { data: "2027-03-17", ora: "10–12", tema: "Rule of law in practice I: domestic reforms and international standards" },
-      { data: "2027-03-24", ora: "10–12", tema: "Rule of law in practice II: empire collapsed – legal reforms in the post-Soviet universe" },
-      { data: "2027-03-25", ora: "14–16", tema: "Rule of law in practice III: actors and institutions" },
-      { data: "2027-03-31", ora: "10–12", tema: "Rule of law in practice IV: workgroup (1/3)" },
-      { data: "2027-04-01", ora: "14–16", tema: "Rule of law in practice V: workgroup (2/3)" },
-      { data: "2027-04-07", ora: "10–12", tema: "Rule of law in practice VI: workgroup (3/3)" },
-      { data: "2027-04-08", ora: "14–16", tema: "Central Asian legal systems I: successors of the empire in Central Asia" },
-      { data: "2027-04-12", ora: "10–12", tema: "Central Asian legal systems II: legal systems in transition" },
-      { data: "2027-04-14", ora: "10–12", tema: "Central Asian legal systems III: constitutional and legal reforms in Uzbekistan" },
-      { data: "2027-04-19", ora: "10–12", tema: "Central Asian legal systems IV: constitutional reforms in Kazakhstan" },
-      { data: "2027-04-21", ora: "10–12", tema: "Legal systems in the South Caucasus I: successors of the empire in the Caucasus" },
-      { data: "2027-04-22", ora: "14–16", tema: "Legal systems in the South Caucasus II: legal systems in transition" },
-      { data: "2027-04-28", ora: "10–12", tema: "Legal systems in the South Caucasus III: trends in constitutional development and the EU" },
-      { data: "2027-04-29", ora: "14–16", tema: "Ukraine and Moldova: constitutional developments between war and the path to EU membership" },
-      { data: "2027-05-05", ora: "10–12", tema: "East-Central European legal systems I: outside the empire" },
-      { data: "2027-05-06", ora: "14–16", tema: "East-Central European legal systems II: legal systems in transition" },
-      { data: "2027-05-12", ora: "10–12", tema: "East-Central European legal systems III: democratic backsliding in Poland and Hungary; the 2024–2025 Romanian presidential elections" },
+      { data: "2027-03-15", ora: "10–12", tema: "The Russian legal system III: Russia’s contemporary legal system", online: true },
+      { data: "2027-03-17", ora: "10–12", tema: "Central Asian legal systems I: successors of the empire in Central Asia" },
+      { data: "2027-03-24", ora: "10–12", tema: "Central Asian legal systems II: legal systems in transition" },
+      { data: "2027-03-25", ora: "14–16", tema: "Central Asian legal systems III: constitutional and legal reforms in Uzbekistan" },
+      { data: "2027-03-31", ora: "10–12", tema: "Central Asian legal systems IV: constitutional reforms in Kazakhstan" },
+      { data: "2027-04-01", ora: "14–16", tema: "Legal systems in the South Caucasus I: successors of the empire in the Caucasus" },
+      { data: "2027-04-07", ora: "10–12", tema: "Legal systems in the South Caucasus II: legal systems in transition" },
+      { data: "2027-04-08", ora: "14–16", tema: "Legal systems in the South Caucasus III: trends in constitutional development and the EU" },
+      { data: "2027-04-12", ora: "10–12", tema: "Ukraine and Moldova: constitutional developments between war and the path to EU membership", online: true },
+      { data: "2027-04-14", ora: "10–12", tema: "East-Central European legal systems I: outside the empire" },
+      { data: "2027-04-19", ora: "10–12", tema: "East-Central European legal systems II: legal systems in transition", online: true },
+      { data: "2027-04-21", ora: "10–12", tema: "East-Central European legal systems III: democratic backsliding in Poland and Hungary; the 2024–2025 Romanian presidential elections" },
+      { data: "2027-04-22", ora: "14–16", tema: "Rule of law in practice I: domestic reforms and international standards" },
+      { data: "2027-04-28", ora: "10–12", tema: "Rule of law in practice II: empire collapsed – legal reforms in the post-Soviet universe" },
+      { data: "2027-04-29", ora: "14–16", tema: "Rule of law in practice III: actors and institutions" },
+      { data: "2027-05-05", ora: "10–12", tema: "Rule of law in practice IV: workgroup (1/3)" },
+      { data: "2027-05-06", ora: "14–16", tema: "Rule of law in practice V: workgroup (2/3)" },
+      { data: "2027-05-12", ora: "10–12", tema: "Rule of law in practice VI: workgroup (3/3)" },
       { data: "2027-05-13", ora: "14–16", tema: "South Asian and Islamic legal systems I: the Pakistani legal system" },
       { data: "2027-05-19", ora: "10–12", tema: "South Asian and Islamic legal systems II: the Indian legal system" },
       { data: "2027-05-20", ora: "14–16", tema: "South Asian and Islamic legal systems III: Islamic law" },
@@ -882,7 +883,7 @@ function calendario(c){
     if (m !== mese) { mese = m; html += `<li class="mh">${esc(m)}</li>`; }
     const cls = i === nextI ? "next" : d < today ? "past" : "";
     html += `<li class="${cls}"><span class="d">${esc(fmt(l.data))}<small>${esc(d.toLocaleDateString(loc(),{weekday:"long"}))}</small></span>
-      <span><span class="ora">${esc(t().at + l.ora)}</span>${i === nextI ? `<span class="tag">${esc(t().next)}</span>` : ""}<span class="n">${esc(t().lesson)} ${i+1}</span>${L(l.tema) ? `<span class="tema">${esc(L(l.tema))}</span>` : ""}${l.pp ? `<span class="lett">${esc(t().manual)}: pp. ${esc(l.pp)}</span>` : ""}${c.materiali.flatMap(g => g.voci).filter(v => v.lezione === i + 1).map(v => `<span class="lett">${esc(v.consigliata ? t().suggested : t().reading)}: ${v.url ? `<a href="${esc(v.url)}">${esc(L(v.titolo))}</a>` : esc(L(v.titolo))}</span>`).join("")}</span></li>`;
+      <span><span class="ora">${esc(t().at + l.ora)}</span>${l.online ? `<span class="tag onl">Online</span>` : ""}${i === nextI ? `<span class="tag">${esc(t().next)}</span>` : ""}<span class="n">${esc(t().lesson)} ${i+1}</span>${L(l.tema) ? `<span class="tema">${esc(L(l.tema))}</span>` : ""}${l.pp ? `<span class="lett">${esc(t().manual)}: pp. ${esc(l.pp)}</span>` : ""}${c.materiali.flatMap(g => g.voci).filter(v => v.lezione === i + 1).map(v => `<span class="lett">${esc(v.consigliata ? t().suggested : t().reading)}: ${v.url ? `<a href="${esc(v.url)}">${esc(L(v.titolo))}</a>` : esc(L(v.titolo))}</span>`).join("")}</span></li>`;
   });
   const last = parse(X.at(-1).data);
   return `<p class="sum"><b>${X.length}</b> ${esc(t().lessons)} · <b>${ore}</b> ${esc(t().hours)} · ${esc(t().range(dlong(parse(X[0].data)), dlong(last)))} ${last.getFullYear()}${L(c.aula) ? " · " + esc(L(c.aula)) : ""}</p><ul class="sched cal">${html}</ul>`;
