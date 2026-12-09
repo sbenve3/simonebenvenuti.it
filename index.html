@@ -38,7 +38,6 @@ html{scroll-padding-top:72px}
 .top .dept{margin:10px 0 0;font-size:17px;opacity:.92}
 .top .mail{margin:14px 0 0;font-size:16px}
 .top .mail a{color:#fff;text-underline-offset:3px}
-.top .ric{margin:8px 0 0;font-size:15px;line-height:1.5;opacity:.92}
 .lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px;gap:2px}
 .lang button{background:none;border:0;border-radius:999px;min-width:48px;min-height:40px;padding:0 14px;font-weight:600;color:#fff}
 .lang button[aria-pressed=true]{background:#fff;color:#1f3fbf}
@@ -54,7 +53,6 @@ html{scroll-padding-top:72px}
       <h1>Prof. Simone Benvenuti</h1>
       <p class="dept" data-t="dept">Dipartimento di Giurisprudenza, Università degli Studi Roma Tre</p>
       <p class="mail"><span data-t="email">Email</span>: <a href="mailto:simone.benvenuti@uniroma3.it">simone.benvenuti@uniroma3.it</a></p>
-      <p class="ric" id="ric"></p>
     </div>
     <p class="disc" id="disc"></p>
     <div class="side">
@@ -126,6 +124,9 @@ html{scroll-padding-top:72px}
 .panel h3{font-size:22px;margin-bottom:10px}
 .panel p{max-width:68ch}
 .sched{list-style:none;margin:0;padding:0}
+.ricbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 20px}
+.ricbox h3{margin:0 0 6px}
+.ricbox p{margin:0;line-height:1.6}
 .sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .sched .d{font-family:"Source Serif 4",Georgia,serif;font-size:20px;white-space:nowrap}
 .sched .d small{display:block;font-family:Inter,sans-serif;font-size:13px;color:var(--soft)}
@@ -844,7 +845,6 @@ function renderStatic(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t()[el.dataset.t]; });
   document.getElementById("disc").innerHTML = linkify(L(AVVISO_SITO));
-  document.getElementById("ric").innerHTML = `${esc(L(RICEVIMENTO.titolo))}:<br>${RICEVIMENTO.righe.map(r => esc(L(r))).join("<br>")}`;
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.getElementById("courseTabs").setAttribute("aria-label", t().coursesAria);
   document.getElementById("upd").textContent = t().updated + ": " + fmt(AGGIORNATO, { day:"numeric", month:"long", year:"numeric" });
@@ -890,9 +890,9 @@ function calendario(c){
 
 function body(c){
   const s = t();
-  if (tab === "avvisi") return c.avvisi.length ? `<ul class="sched">${c.avvisi.map(a =>
+  if (tab === "avvisi") return `<div class="ricbox"><h3>${esc(L(RICEVIMENTO.titolo))}</h3><p>${RICEVIMENTO.righe.map(r => esc(L(r))).join("<br>")}</p></div>` + (c.avvisi.length ? `<ul class="sched">${c.avvisi.map(a =>
     `<li><span class="d">${esc(fmt(a.data))}</span><span>${a.nuovo ? `<span class="tag">${esc(s.isNew)}</span>` : ""}${esc(L(a.testo))}</span></li>`).join("")}</ul>`
-    : `<p class="empty">${esc(s.noNews)}</p>`;
+    : `<p class="empty">${esc(s.noNews)}</p>`);
   if (tab === "info") return `<div class="grid2"><div>
       <h3>${esc(s.about)}</h3><p>${tbd(c.descrizione, s.descSoon).replace(/\n\n/g, "</p><p>")}</p>
       <h3 style="margin-top:22px">${esc(s.goals)}</h3><p>${tbd(c.obiettivi, s.goalsSoon)}</p>${L(c.prerequisiti) ? `<h3 style="margin-top:22px">${esc(s.prereq)}</h3><p>${esc(L(c.prerequisiti))}</p>` : ""}${L(c.metodi) ? `<h3 style="margin-top:22px">${esc(s.methods)}</h3><p>${esc(L(c.metodi))}</p>` : ""}</div>
@@ -1033,7 +1033,6 @@ function setBtn(){
   const b = $("viewBtn");
   b.textContent = view === "research" ? t().toTeach : t().toResearch;
   b.setAttribute("href", view === "research" ? "#" : "#ricerca");
-  $("ric").hidden = view === "research";
 }
 function route(scroll){
   const h = location.hash.slice(1);
