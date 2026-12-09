@@ -38,6 +38,7 @@ html{scroll-padding-top:72px}
 .top .dept{margin:10px 0 0;font-size:17px;opacity:.92}
 .top .mail{margin:14px 0 0;font-size:16px}
 .top .mail a{color:#fff;text-underline-offset:3px}
+.top .ric{margin:8px 0 0;font-size:15px;line-height:1.5;opacity:.92}
 .lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px;gap:2px}
 .lang button{background:none;border:0;border-radius:999px;min-width:48px;min-height:40px;padding:0 14px;font-weight:600;color:#fff}
 .lang button[aria-pressed=true]{background:#fff;color:#1f3fbf}
@@ -53,6 +54,7 @@ html{scroll-padding-top:72px}
       <h1>Prof. Simone Benvenuti</h1>
       <p class="dept" data-t="dept">Dipartimento di Giurisprudenza, Università degli Studi Roma Tre</p>
       <p class="mail"><span data-t="email">Email</span>: <a href="mailto:simone.benvenuti@uniroma3.it">simone.benvenuti@uniroma3.it</a></p>
+      <p class="ric" id="ric"></p>
     </div>
     <p class="disc" id="disc"></p>
     <div class="side">
@@ -273,6 +275,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
    ============================================================ */
 const AGGIORNATO = "2026-12-03";
 const PUBBLICATO = { it: "Pubblicato il calendario delle lezioni (3 marzo – 27 maggio 2027).", en: "The lecture timetable is now available (3 March – 27 May 2027)." };
+/* RICEVIMENTO: una riga per sede. */
+const RICEVIMENTO = {
+  titolo: { it: "Ricevimento", en: "Office hours" },
+  righe: [
+    { it: "Sede di Roma (Via Ostiense 159): giovedì, ore 16", en: "Rome campus (Via Ostiense 159): Thursdays, 4 pm" },
+    { it: "Sede di Ostia (Via Leopoldo Ori): mercoledì, ore 16, a partire da marzo 2027", en: "Ostia campus (Via Leopoldo Ori): Wednesdays, 4 pm, from March 2027" }
+  ]
+};
 const AVVISO_SITO = {
   it: "Questo è un sito personale che raccoglie informazioni utili per gli studenti. Per la pagina istituzionale ufficiale del prof. Benvenuti si veda il [sito dell’Università Roma Tre](https://giurisprudenza.uniroma3.it/persone/dGZIZDg4UVd5MFZhRmRSWmE5c1Y1a0lGNDVCSUVHa3F6eWNzR3c1QTJUMD0=/profilo/).",
   en: "This is a personal website with useful information for students. For Professor Benvenuti’s official institutional page, see the [Roma Tre University website](https://giurisprudenza.uniroma3.it/en/persone/dGZIZDg4UVd5MFZhRmRSWmE5c1Y1a0lGNDVCSUVHa3F6eWNzR3c1QTJUMD0=/profilo/)."
@@ -834,6 +844,7 @@ function renderStatic(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t()[el.dataset.t]; });
   document.getElementById("disc").innerHTML = linkify(L(AVVISO_SITO));
+  document.getElementById("ric").innerHTML = `${esc(L(RICEVIMENTO.titolo))}:<br>${RICEVIMENTO.righe.map(r => esc(L(r))).join("<br>")}`;
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.getElementById("courseTabs").setAttribute("aria-label", t().coursesAria);
   document.getElementById("upd").textContent = t().updated + ": " + fmt(AGGIORNATO, { day:"numeric", month:"long", year:"numeric" });
